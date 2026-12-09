@@ -1,0 +1,53 @@
+<PYTHON_ENV>/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== [Training Ultra-Compact (~840 scalars/layer) Geometric HotRepair-QSA on 16 General Docs (320 steps)] ===
+  [L03] HeldOut Rec@4: Off= 80.6% | Ctrl= 80.5% -> Ours= 80.5% (FP4= 79.7%, INT2= 56.4%) | taps=[0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25] | alpha_muQ=[0.0, 0.0, 0.0, 0.0]
+  [L07] HeldOut Rec@4: Off= 78.9% | Ctrl= 78.9% -> Ours= 78.9% (FP4= 78.8%, INT2= 61.5%) | taps=[0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25] | alpha_muQ=[0.0, 0.0, 0.0, 0.0]
+  [L11] HeldOut Rec@4: Off= 81.8% | Ctrl= 81.8% -> Ours= 81.8% (FP4= 80.7%, INT2= 61.6%) | taps=[0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25] | alpha_muQ=[0.0, 0.0, 0.0, 0.0]
+  [L15] HeldOut Rec@4: Off= 80.4% | Ctrl= 81.1% -> Ours= 80.9% (FP4= 79.8%, INT2= 60.1%) | taps=[0.001, 0.002, 0.005, 0.012, 0.236, 0.236, 0.258, 0.249] | alpha_muQ=[0.059, 0.112, 0.107, 0.072]
+  [L19] HeldOut Rec@4: Off= 81.4% | Ctrl= 82.3% -> Ours= 82.0% (FP4= 80.9%, INT2= 59.5%) | taps=[0.001, 0.002, 0.004, 0.012, 0.227, 0.254, 0.246, 0.254] | alpha_muQ=[0.075, 0.024, 0.084, 0.025]
+  [L23] HeldOut Rec@4: Off= 80.2% | Ctrl= 80.8% -> Ours= 81.0% (FP4= 80.2%, INT2= 61.6%) | taps=[0.001, 0.003, 0.005, 0.011, 0.242, 0.242, 0.243, 0.254] | alpha_muQ=[0.092, 0.099, 0.082, 0.045]
+  [L27] HeldOut Rec@4: Off= 76.7% | Ctrl= 78.4% -> Ours= 79.0% (FP4= 78.4%, INT2= 60.4%) | taps=[0.001, 0.004, 0.008, 0.016, 0.236, 0.241, 0.231, 0.262] | alpha_muQ=[0.072, 0.032, 0.036, 0.065]
+  [L31] HeldOut Rec@4: Off= 80.8% | Ctrl= 81.4% -> Ours= 80.7% (FP4= 79.5%, INT2= 58.1%) | taps=[0.001, 0.002, 0.004, 0.011, 0.259, 0.241, 0.233, 0.25] | alpha_muQ=[0.042, 0.028, 0.037, 0.051]
+  [L35] HeldOut Rec@4: Off= 79.2% | Ctrl= 80.4% -> Ours= 80.2% (FP4= 79.1%, INT2= 63.7%) | taps=[0.001, 0.003, 0.005, 0.013, 0.238, 0.235, 0.235, 0.269] | alpha_muQ=[0.043, 0.06, 0.069, 0.04]
+  [L39] HeldOut Rec@4: Off= 81.7% | Ctrl= 81.9% -> Ours= 81.8% (FP4= 81.0%, INT2= 62.0%) | taps=[0.001, 0.003, 0.007, 0.014, 0.26, 0.222, 0.232, 0.262] | alpha_muQ=[0.032, 0.062, 0.03, 0.036]
+
+=== [Zero-Shot Out-of-Domain Evaluation on 4 Unseen Suites (P = 4,608, g_bud = 4 -> token_budget = 32)] ===
+
+  --- Public_SWDE_RawHTML (g_bud = 4) ---
+    Off_BF16  : DRec= 80.05% | GoldHit= 72.86% | FullSpanHit= 71.43%
+    Ctrl_BF16 : DRec= 79.38% | GoldHit= 72.86% | FullSpanHit= 71.43%
+    Ours_BF16 : DRec= 79.76% | GoldHit= 72.86% | FullSpanHit= 70.00%
+    Off_FP4   : DRec= 76.45% | GoldHit= 67.14% | FullSpanHit= 65.71%
+    Ours_FP4  : DRec= 79.24% | GoldHit= 72.86% | FullSpanHit= 70.00%
+    Off_INT2  : DRec= 50.44% | GoldHit= 50.00% | FullSpanHit= 42.86%
+    Ours_INT2 : DRec= 53.03% | GoldHit= 61.43% | FullSpanHit= 55.71%
+
+  --- Hard_3Hop_Compositional (g_bud = 4) ---
+    Off_BF16  : DRec= 83.04% | GoldHit= 59.29% | FullSpanHit= 28.57%
+    Ctrl_BF16 : DRec= 82.85% | GoldHit= 57.86% | FullSpanHit= 27.86%
+    Ours_BF16 : DRec= 83.84% | GoldHit= 57.86% | FullSpanHit= 28.57%
+    Off_FP4   : DRec= 80.68% | GoldHit= 55.00% | FullSpanHit= 29.29%
+    Ours_FP4  : DRec= 82.73% | GoldHit= 59.29% | FullSpanHit= 28.57%
+    Off_INT2  : DRec= 40.10% | GoldHit= 34.29% | FullSpanHit= 15.71%
+    Ours_INT2 : DRec= 60.41% | GoldHit= 41.43% | FullSpanHit= 17.86%
+
+  --- Hard_Indented_RepoCode (g_bud = 4) ---
+    Off_BF16  : DRec= 75.88% | GoldHit= 47.14% | FullSpanHit= 25.71%
+    Ctrl_BF16 : DRec= 77.42% | GoldHit= 47.86% | FullSpanHit= 25.00%
+    Ours_BF16 : DRec= 78.99% | GoldHit= 46.43% | FullSpanHit= 25.00%
+    Off_FP4   : DRec= 73.88% | GoldHit= 46.43% | FullSpanHit= 25.71%
+    Ours_FP4  : DRec= 78.80% | GoldHit= 46.43% | FullSpanHit= 25.00%
+    Off_INT2  : DRec= 36.55% | GoldHit= 29.29% | FullSpanHit= 18.57%
+    Ours_INT2 : DRec= 68.38% | GoldHit= 42.14% | FullSpanHit= 22.86%
+
+  --- Hard_K4_MultiConstraint (g_bud = 4) ---
+    Off_BF16  : DRec= 76.04% | GoldHit= 41.43% | FullSpanHit= 24.29%
+    Ctrl_BF16 : DRec= 78.03% | GoldHit= 39.29% | FullSpanHit= 23.57%
+    Ours_BF16 : DRec= 80.06% | GoldHit= 43.57% | FullSpanHit= 24.29%
+    Off_FP4   : DRec= 74.84% | GoldHit= 40.71% | FullSpanHit= 23.57%
+    Ours_FP4  : DRec= 77.66% | GoldHit= 42.86% | FullSpanHit= 24.29%
+    Off_INT2  : DRec= 47.20% | GoldHit= 23.57% | FullSpanHit=  9.29%
+    Ours_INT2 : DRec= 54.14% | GoldHit= 36.43% | FullSpanHit= 15.71%
+
+[Saved Causal Ultra-Compact QSA -> ckpt_hotrepair_qsa_moe_joint.pt in 100.1s]

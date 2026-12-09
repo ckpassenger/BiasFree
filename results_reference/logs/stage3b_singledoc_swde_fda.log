@@ -1,0 +1,22 @@
+<PYTHON_ENV>/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+=== [Loading 40-Layer Qwen4-35B-A3B Engine into Unified Memory] ===
+  Unpacking non-expert dense backbone to MPS BF16 & keeping 256x40 4-bit experts packed...
+[Qwen4-35B-A3B Ready] 40 layers loaded in 25.0s (QSA layers=[3, 7, 11, 15, 19, 23, 27, 31, 35, 39])
+
+==================== [Native_SWDE_WebExtraction] N=30 Distinct Native Examples ====================
+<PYTHON_ENV>/lib/python/site-packages/numpy/_core/_methods.py:218: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+<PYTHON_ENV>/lib/python/site-packages/numpy/_core/_methods.py:210: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  [Native_SWDE_WebExtraction 10/30] Dense=100.0% | OffBF16=100.0% | QSAOnly=100.0% | Ungated=100.0% -> GatedBF16=100.0% | FP4:100.0%->100.0% | INT2:90.0%->100.0% (48.7s)
+  [Native_SWDE_WebExtraction 20/30] Dense=100.0% | OffBF16=100.0% | QSAOnly= 95.0% | Ungated=100.0% -> GatedBF16=100.0% | FP4:95.0%->100.0% | INT2:90.0%->100.0% (79.4s)
+  [Native_SWDE_WebExtraction 30/30] Dense=100.0% | OffBF16=100.0% | QSAOnly= 96.7% | Ungated=100.0% -> GatedBF16=100.0% | FP4:96.7%->100.0% | INT2:93.3%->100.0% (48.8s)
+
+==================== [Native_FDA_510k_Extraction] N=30 Distinct Native Examples ====================
+  [Native_FDA_510k_Extraction 10/30] Dense=100.0% | OffBF16=100.0% | QSAOnly=100.0% | Ungated=100.0% -> GatedBF16=100.0% | FP4:100.0%->100.0% | INT2:100.0%->100.0% (48.0s)
+  [Native_FDA_510k_Extraction 20/30] Dense= 95.0% | OffBF16= 95.0% | QSAOnly= 95.0% | Ungated= 95.0% -> GatedBF16= 95.0% | FP4:95.0%->95.0% | INT2:75.0%->95.0% (58.5s)
+  [Native_FDA_510k_Extraction 30/30] Dense= 96.7% | OffBF16= 96.7% | QSAOnly= 96.7% | Ungated= 96.7% -> GatedBF16= 96.7% | FP4:96.7%->96.7% | INT2:70.0%->96.7% (72.8s)
+
+[Macro Public Benchmarks Part 1 Complete in 66.07 min -> results_macro_public_benchmarks_part1.json]

@@ -1,0 +1,68 @@
+<PYTHON_ENV>/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[Parquet & Tokenizer Ready] Zero mutex lock.
+
+=== [Loading 40-Layer Qwen4-35B-A3B Engine into Unified Memory] ===
+  Unpacking non-expert dense backbone to MPS BF16 & keeping 256x40 4-bit experts packed...
+[Qwen4-35B-A3B Ready] 40 layers loaded in 20.6s (QSA layers=[3, 7, 11, 15, 19, 23, 27, 31, 35, 39])
+
+=== [Suite A] Unified Truncation-Gated MMLU-Pro Subset (N=60) & HumanEval Teacher-Forced (N=40) ===
+  [MMLU-Pro 1/6 (180.3s)] Off=60.0% Idx=60.0% Rtr=80.0% Jnt=90.0%
+  [MMLU-Pro 2/6 (143.6s)] Off=65.0% Idx=60.0% Rtr=75.0% Jnt=80.0%
+  [MMLU-Pro 3/6 (250.6s)] Off=70.0% Idx=63.3% Rtr=76.7% Jnt=80.0%
+  [MMLU-Pro 4/6 (459.2s)] Off=65.0% Idx=60.0% Rtr=70.0% Jnt=72.5%
+  [MMLU-Pro 5/6 (601.1s)] Off=64.0% Idx=60.0% Rtr=70.0% Jnt=72.0%
+  [MMLU-Pro 6/6 (549.9s)] Off=63.3% Idx=60.0% Rtr=66.7% Jnt=70.0%
+  [HumanEval 1/4 (521.3s)] PPL Off=1.399 Jnt=1.351
+  [HumanEval 2/4 (542.2s)] PPL Off=1.390 Jnt=1.364
+  [HumanEval 3/4 (379.3s)] PPL Off=1.421 Jnt=1.402
+  [HumanEval 4/4 (390.1s)] PPL Off=1.462 Jnt=1.437
+  [MMLU-Pro 60] {'Dense_Oracle_BF16': {'n': 60, 'acc_pct': 65.0, 'se': 6.21}, 'Official_BF16': {'n': 60, 'acc_pct': 63.33, 'se': 6.27}, 'Indexer_Only_BF16': {'n': 60, 'acc_pct': 60.0, 'se': 6.38}, 'Router_Only_Gated_BF16': {'n': 60, 'acc_pct': 66.67, 'se': 6.14}, 'Joint_Gated_BF16': {'n': 60, 'acc_pct': 70.0, 'se': 5.97}}
+  [HumanEval TF-64] {'Dense_Oracle_BF16': {'n_tasks': 40, 'mean_nll': 0.3776, 'code_ppl': 1.459, 'next_token_acc_pct': 90.46, 'acc_se': 0.99}, 'Official_BF16': {'n_tasks': 40, 'mean_nll': 0.3796, 'code_ppl': 1.462, 'next_token_acc_pct': 90.11, 'acc_se': 1.16}, 'Indexer_Only_BF16': {'n_tasks': 40, 'mean_nll': 0.3797, 'code_ppl': 1.462, 'next_token_acc_pct': 90.25, 'acc_se': 1.06}, 'Router_Only_Gated_BF16': {'n_tasks': 40, 'mean_nll': 0.3598, 'code_ppl': 1.433, 'next_token_acc_pct': 90.72, 'acc_se': 0.97}, 'Joint_Gated_BF16': {'n_tasks': 40, 'mean_nll': 0.3626, 'code_ppl': 1.437, 'next_token_acc_pct': 90.4, 'acc_se': 0.98}}
+
+=== [Suite B] Complete 2x2 Factorial + Ctrl on Native MuSiQue (N=30) & HotpotQA (N=30) ===
+  [Native_MuSiQue_30 5/30] BF16 Hit Off=20.0% Idx=40.0% Rtr=40.0% Jnt=60.0% | FP4 Off->Jnt=60.0%->60.0% | INT2 Off->Jnt=40.0%->40.0% (791s)
+  [Native_MuSiQue_30 10/30] BF16 Hit Off=30.0% Idx=40.0% Rtr=40.0% Jnt=50.0% | FP4 Off->Jnt=50.0%->60.0% | INT2 Off->Jnt=40.0%->50.0% (1549s)
+  [Native_MuSiQue_30 15/30] BF16 Hit Off=40.0% Idx=60.0% Rtr=40.0% Jnt=53.3% | FP4 Off->Jnt=60.0%->53.3% | INT2 Off->Jnt=46.7%->53.3% (2060s)
+  [Native_MuSiQue_30 20/30] BF16 Hit Off=45.0% Idx=60.0% Rtr=45.0% Jnt=55.0% | FP4 Off->Jnt=55.0%->60.0% | INT2 Off->Jnt=45.0%->50.0% (2493s)
+  [Native_MuSiQue_30 25/30] BF16 Hit Off=52.0% Idx=60.0% Rtr=56.0% Jnt=64.0% | FP4 Off->Jnt=56.0%->60.0% | INT2 Off->Jnt=48.0%->56.0% (2954s)
+  [Native_MuSiQue_30 30/30] BF16 Hit Off=56.7% Idx=60.0% Rtr=60.0% Jnt=66.7% | FP4 Off->Jnt=60.0%->60.0% | INT2 Off->Jnt=43.3%->56.7% (3488s)
+  [Native_HotpotQA_Hard_30 5/30] BF16 Hit Off=80.0% Idx=80.0% Rtr=80.0% Jnt=100.0% | FP4 Off->Jnt=80.0%->100.0% | INT2 Off->Jnt=40.0%->100.0% (575s)
+  [Native_HotpotQA_Hard_30 10/30] BF16 Hit Off=80.0% Idx=80.0% Rtr=80.0% Jnt=90.0% | FP4 Off->Jnt=80.0%->90.0% | INT2 Off->Jnt=50.0%->90.0% (1108s)
+  [Native_HotpotQA_Hard_30 15/30] BF16 Hit Off=86.7% Idx=86.7% Rtr=80.0% Jnt=86.7% | FP4 Off->Jnt=86.7%->93.3% | INT2 Off->Jnt=66.7%->86.7% (1433s)
+  [Native_HotpotQA_Hard_30 20/30] BF16 Hit Off=80.0% Idx=80.0% Rtr=85.0% Jnt=80.0% | FP4 Off->Jnt=80.0%->85.0% | INT2 Off->Jnt=65.0%->80.0% (2117s)
+  [Native_HotpotQA_Hard_30 25/30] BF16 Hit Off=84.0% Idx=84.0% Rtr=88.0% Jnt=84.0% | FP4 Off->Jnt=84.0%->88.0% | INT2 Off->Jnt=68.0%->84.0% (5543s)
+  [Native_HotpotQA_Hard_30 30/30] BF16 Hit Off=86.7% Idx=86.7% Rtr=86.7% Jnt=83.3% | FP4 Off->Jnt=80.0%->90.0% | INT2 Off->Jnt=66.7%->83.3% (6284s)
+
+=== [Suite C] Pre-Registered Locked-Block-Mask Causal Dissection (24 Pre-Fixed Items) ===
+  [LockedMask 6/24 (581s)] OffMask None->Both Hit=50.0%->66.7% | CalMask None->Both Hit=33.3%->50.0%
+  [LockedMask 12/24 (1174s)] OffMask None->Both Hit=41.7%->58.3% | CalMask None->Both Hit=33.3%->41.7%
+  [LockedMask 18/24 (1527s)] OffMask None->Both Hit=61.1%->72.2% | CalMask None->Both Hit=55.6%->61.1%
+  [LockedMask 24/24 (1822s)] OffMask None->Both Hit=70.8%->79.2% | CalMask None->Both Hit=66.7%->70.8%
+  [LockedMask | Dense_Oracle              ] Hit=75.00% | F1=72.38 | MeanTop8Ov=100.00% | MeanKL=0.00000
+  [LockedMask | LockOffMask_None          ] Hit=70.83% | F1=72.98 | MeanTop8Ov=81.93% | MeanKL=0.01119
+  [LockedMask | LockOffMask_HeadScaleOnly ] Hit=75.00% | F1=72.74 | MeanTop8Ov=83.70% | MeanKL=0.01029
+  [LockedMask | LockOffMask_RouterBiasOnly] Hit=66.67% | F1=68.81 | MeanTop8Ov=81.82% | MeanKL=0.01159
+  [LockedMask | LockOffMask_Both          ] Hit=79.17% | F1=76.47 | MeanTop8Ov=83.44% | MeanKL=0.01048
+  [LockedMask | LockCalMask_None          ] Hit=66.67% | F1=67.62 | MeanTop8Ov=81.98% | MeanKL=0.01083
+  [LockedMask | LockCalMask_HeadScaleOnly ] Hit=70.83% | F1=69.21 | MeanTop8Ov=83.02% | MeanKL=0.01013
+  [LockedMask | LockCalMask_RouterBiasOnly] Hit=75.00% | F1=72.50 | MeanTop8Ov=82.14% | MeanKL=0.01123
+  [LockedMask | LockCalMask_Both          ] Hit=70.83% | F1=70.59 | MeanTop8Ov=83.49% | MeanKL=0.01008
+
+=== [Suite D] 4-Prefix RULER-Style 8K 8-Hop Variable Tracking (32 Chains, 2x2 + Prefix Sign-Flip) ===
+    [Prefix 1/4 8K prefill complete in 294.7s]
+    [8K decode sub-batch 1/8 (4 streams) complete]
+    [8K decode sub-batch 2/8 (4 streams) complete]
+    [8K decode sub-batch 3/8 (4 streams) complete]
+    [8K decode sub-batch 4/8 (4 streams) complete]
+    [8K decode sub-batch 5/8 (4 streams) complete]
+    [8K decode sub-batch 6/8 (4 streams) complete]
+    [8K decode sub-batch 7/8 (4 streams) complete]
+    [8K decode sub-batch 8/8 (4 streams) complete]
+    [8K decode sub-batch 1/8 (4 streams) complete]
+    [8K decode sub-batch 2/8 (4 streams) complete]
+    [8K decode sub-batch 3/8 (4 streams) complete]
+    [8K decode sub-batch 4/8 (4 streams) complete]
+    [8K decode sub-batch 5/8 (4 streams) complete]
+    [8K decode sub-batch 6/8 (4 streams) complete]
+    [8K decode sub-batch 7/8 (4 streams) complete]

@@ -1,0 +1,18 @@
+<PYTHON_ENV>/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[Dataset] Train=(600, 128), Eval=(150, 128) | Audit={'n_train_unique_docs': 360, 'n_eval_unique_docs': 120, 'doc_overlap_count': 0, 'vocab_fitted_on': 'train_only_top335_bpe_plus_single_unk_plus_64_recall', 'unk_rate_train': 0.25, 'unk_rate_eval': 0.2893}
+  [1_RMSNorm_BiasFalse                 ] LM_PPL=24.895±2.529 | RecPPL=50.60 (Acc=4.9%) | PostNormDC=40.5% | BlkCos=0.3617 | RouterCM=16.8% (rawW=16.8%) | caus_diff=0.0e+00
+  [2_LayerNorm_BiasTrue                ] LM_PPL=25.199±2.755 | RecPPL=57.92 (Acc=5.0%) | PostNormDC=40.2% | BlkCos=0.2893 | RouterCM=16.5% (rawW=16.5%) | caus_diff=0.0e+00
+  [3_CausalPrefixNorm_AllNorms         ] LM_PPL=32.518±1.744 | RecPPL=57.55 (Acc=6.0%) | PostNormDC=1.7% | BlkCos=0.1496 | RouterCM=13.8% (rawW=13.8%) | caus_diff=0.0e+00
+  [4_RMSNorm_ExplicitBias_Only         ] LM_PPL=24.648±2.521 | RecPPL=56.64 (Acc=5.1%) | PostNormDC=37.3% | BlkCos=0.2930 | RouterCM=16.5% (rawW=16.5%) | caus_diff=0.0e+00
+  [4b_RMSNorm_ZeroSumGauge_NoEMA       ] LM_PPL=23.350±0.691 | RecPPL=57.90 (Acc=4.7%) | PostNormDC=25.7% | BlkCos=0.2965 | RouterCM=0.0% (rawW=8.8%) | caus_diff=0.0e+00
+  [5_Blind_AllNorm_CausalEMA           ] LM_PPL=25.357±1.034 | RecPPL=56.30 (Acc=9.3%) | PostNormDC=0.5% | BlkCos=0.3129 | RouterCM=0.0% (rawW=7.3%) | caus_diff=0.0e+00
+  [6_Interface_CausalPrefix_RouterAndBlock] LM_PPL=27.147±0.313 | RecPPL=53.52 (Acc=10.7%) | PostNormDC=0.3% | BlkCos=0.3480 | RouterCM=0.0% (rawW=8.5%) | caus_diff=0.0e+00
+  [7_Interface_CausalEMA_NoZLoss       ] LM_PPL=25.438±2.923 | RecPPL=59.44 (Acc=5.3%) | PostNormDC=0.4% | BlkCos=0.2954 | RouterCM=0.0% (rawW=7.2%) | caus_diff=0.0e+00
+  [8a_Interface_CausalEMA_NoGauge      ] LM_PPL=24.896±3.309 | RecPPL=56.07 (Acc=6.0%) | PostNormDC=0.9% | BlkCos=0.3132 | RouterCM=15.1% (rawW=15.1%) | caus_diff=0.0e+00
+  [8_Interface_CausalEMA_Full          ] LM_PPL=25.655±2.544 | RecPPL=59.33 (Acc=3.7%) | PostNormDC=0.5% | BlkCos=0.2896 | RouterCM=0.0% (rawW=8.2%) | caus_diff=0.0e+00
+  [SameCkpt Control | intact                              ] -> {'lm_ppl': 24.8953, 'recall_ppl': 50.5967, 'csa_block_cos': 0.3617, 'mask_exact_match_vs_intact_pct': 100.0, 'mask_jaccard_vs_intact_pct': 100.0, 'ordered_topk_slot_match_vs_intact_pct': 100.0, 'eval_pos40_47_perturb_max_diff_on_0_39': 0.0}
+  [SameCkpt Control | post_rope_sub_const_before_softmax  ] -> {'lm_ppl': 24.8953, 'recall_ppl': 50.5967, 'csa_block_cos': -0.0092, 'mask_exact_match_vs_intact_pct': 100.0, 'mask_jaccard_vs_intact_pct': 100.0, 'ordered_topk_slot_match_vs_intact_pct': 100.0, 'eval_pos40_47_perturb_max_diff_on_0_39': 0.0}
+  [SameCkpt Control | pre_rms_sub_mu_before_block_norm    ] -> {'lm_ppl': 25.667, 'recall_ppl': 49.3567, 'csa_block_cos': 0.2911, 'mask_exact_match_vs_intact_pct': 45.62, 'mask_jaccard_vs_intact_pct': 60.6267, 'ordered_topk_slot_match_vs_intact_pct': 42.3033, 'eval_pos40_47_perturb_max_diff_on_0_39': 0.0}
+
+[DONE] Saved unified causal-EMA pretraining factorial -> <WORKSPACE>/hybrid_9page_experiments/unified_dc_paper_experiments/results_norm_essence_5way_pretraining.json & <WORKSPACE>/BiasFree_OpenSource_Code/results_reference/results_norm_essence_5way_pretraining.json (1834.5s)
