@@ -1,0 +1,61 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B + mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+  "bf16_repo": "Qwen/Qwen4-35B-A3B",
+  "oq4e_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+  "weight_hashes_sha256": {
+    "official_config.json": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+    "oq4e_config.json": "bdbe3b2d72d1a5b32b0b11a5a71ab9330631c150ce9cdf7b1cbd3731efed9066",
+    "official_bf16_attn_qsa_router_ple.safetensors": "138d9fa52ea96f2a1b5d5c24a1c8f980113476e4cae55933a746a1bbe5cbd9d5"
+  },
+  "stage1_indexer_calibration": {
+    "cache_file": "cached_qwen4_general_distill_20docs.pt",
+    "total_docs": 20,
+    "train_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "val_ids": [
+      6,
+      7,
+      13,
+      19
+    ],
+    "n_steps": 320,
+    "elapsed_sec": 100.12
+  },
+  "stage2_post_attn_router_calibration": {
+    "source_docs": "build_disjoint_4k_selfsup_docs(P_pref=3840, n_queries_per_doc=8)",
+    "total_docs": 9,
+    "train_ids": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "val_ids": [
+      2,
+      5,
+      8
+    ],
+    "n_steps_per_layer": 220,
+    "moe_state_extraction_sec": 1362.0,
+    "calibration_fit_sec": 67.2,
+    "elapsed_sec": 67.2
+  }
+}

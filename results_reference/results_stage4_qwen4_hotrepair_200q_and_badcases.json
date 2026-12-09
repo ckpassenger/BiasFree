@@ -1,0 +1,7211 @@
+{
+  "experiment": "Stage 4: Zero-Trick Domain-Invariant Hot-Repair (`QSA Geometric Head + MoE Router Alignment`) on 40-Layer Qwen4-35B-A3B",
+  "token_budget": 32,
+  "interior_blocks": 4,
+  "sparse_kv_ratio_pct": 0.694,
+  "benchmarks": {
+    "Official_SWDE_RawHTML": {
+      "n_total": 30,
+      "n_dense_grounded": 30,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "score_mean": 100.0,
+          "score_se": 0.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0
+        },
+        "2_GDN_Only_Control": {
+          "n": 30,
+          "score_mean": 1.33,
+          "score_se": 1.33,
+          "hit_pct": 0.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 0.0,
+          "dense_grounded_score": 1.33
+        },
+        "3_Official_Qwen4_BF16": {
+          "n": 30,
+          "score_mean": 81.67,
+          "score_se": 6.98,
+          "hit_pct": 80.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 80.0,
+          "dense_grounded_score": 81.67
+        },
+        "4_Ctrl_SameBudget_OffArch_BF16": {
+          "n": 30,
+          "score_mean": 76.67,
+          "score_se": 7.48,
+          "hit_pct": 73.33,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 73.33,
+          "dense_grounded_score": 76.67
+        },
+        "5_Ours_HotRepair_QSA_Only_BF16": {
+          "n": 30,
+          "score_mean": 78.33,
+          "score_se": 7.46,
+          "hit_pct": 76.67,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 76.67,
+          "dense_grounded_score": 78.33
+        },
+        "6_Ours_HotRepair_Joint_BF16": {
+          "n": 30,
+          "score_mean": 81.67,
+          "score_se": 6.98,
+          "hit_pct": 80.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 80.0,
+          "dense_grounded_score": 81.67
+        },
+        "7_Official_Qwen4_FP4": {
+          "n": 30,
+          "score_mean": 75.0,
+          "score_se": 7.86,
+          "hit_pct": 73.33,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 73.33,
+          "dense_grounded_score": 75.0
+        },
+        "8_Ours_HotRepair_Joint_FP4": {
+          "n": 30,
+          "score_mean": 76.67,
+          "score_se": 7.48,
+          "hit_pct": 73.33,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 73.33,
+          "dense_grounded_score": 76.67
+        },
+        "9_Official_Qwen4_INT2": {
+          "n": 30,
+          "score_mean": 45.0,
+          "score_se": 8.76,
+          "hit_pct": 40.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 40.0,
+          "dense_grounded_score": 45.0
+        },
+        "10_Ours_HotRepair_Joint_INT2": {
+          "n": 30,
+          "score_mean": 68.33,
+          "score_se": 8.47,
+          "hit_pct": 66.67,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 66.67,
+          "dense_grounded_score": 68.33
+        }
+      },
+      "paired_tests": {
+        "Joint_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 81.67,
+          "mean_new": 81.67,
+          "delta": 0.0,
+          "se_delta": 4.79,
+          "ci95": [
+            -10.0,
+            10.0
+          ],
+          "boot_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 81.67,
+            "mean_new": 81.67,
+            "delta": 0.0,
+            "se_delta": 4.79,
+            "ci95": [
+              -10.0,
+              10.0
+            ],
+            "boot_p": 1.0,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+          "n": 30,
+          "mean_base": 76.67,
+          "mean_new": 81.67,
+          "delta": 5.0,
+          "se_delta": 6.04,
+          "ci95": [
+            -6.67,
+            16.67
+          ],
+          "boot_p": 0.4948,
+          "hit_delta_pct": 6.67,
+          "mcnemar_p": 0.625,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 76.67,
+            "mean_new": 81.67,
+            "delta": 5.0,
+            "se_delta": 6.04,
+            "ci95": [
+              -6.67,
+              16.67
+            ],
+            "boot_p": 0.4948,
+            "hit_delta_pct": 6.67,
+            "mcnemar_p": 0.625
+          }
+        },
+        "Joint_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 78.33,
+          "mean_new": 81.67,
+          "delta": 3.33,
+          "se_delta": 5.84,
+          "ci95": [
+            -6.67,
+            13.33
+          ],
+          "boot_p": 0.7868,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 78.33,
+            "mean_new": 81.67,
+            "delta": 3.33,
+            "se_delta": 5.84,
+            "ci95": [
+              -6.67,
+              13.33
+            ],
+            "boot_p": 0.7868,
+            "hit_delta_pct": 3.33,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 75.0,
+          "mean_new": 76.67,
+          "delta": 1.67,
+          "se_delta": 9.12,
+          "ci95": [
+            -15.0,
+            20.0
+          ],
+          "boot_p": 0.9298,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 75.0,
+            "mean_new": 76.67,
+            "delta": 1.67,
+            "se_delta": 9.12,
+            "ci95": [
+              -15.0,
+              20.0
+            ],
+            "boot_p": 0.9298,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 81.67,
+          "mean_new": 76.67,
+          "delta": -5.0,
+          "se_delta": 6.04,
+          "ci95": [
+            -16.67,
+            6.67
+          ],
+          "boot_p": 0.4924,
+          "hit_delta_pct": -6.67,
+          "mcnemar_p": 0.625,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 81.67,
+            "mean_new": 76.67,
+            "delta": -5.0,
+            "se_delta": 6.04,
+            "ci95": [
+              -16.67,
+              6.67
+            ],
+            "boot_p": 0.4924,
+            "hit_delta_pct": -6.67,
+            "mcnemar_p": 0.625
+          }
+        },
+        "Joint_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 45.0,
+          "mean_new": 68.33,
+          "delta": 23.33,
+          "se_delta": 9.81,
+          "ci95": [
+            5.0,
+            41.67
+          ],
+          "boot_p": 0.0212,
+          "hit_delta_pct": 26.67,
+          "mcnemar_p": 0.03857422,
+          "dense_grounded": {
+            "n": 30,
+            "mean_base": 45.0,
+            "mean_new": 68.33,
+            "delta": 23.33,
+            "se_delta": 9.81,
+            "ci95": [
+              5.0,
+              41.67
+            ],
+            "boot_p": 0.0212,
+            "hit_delta_pct": 26.67,
+            "mcnemar_p": 0.03857422
+          }
+        }
+      }
+    },
+    "Official_FDA_510k_MultiDoc": {
+      "n_total": 30,
+      "n_dense_grounded": 29,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "score_mean": 97.78,
+          "score_se": 2.22,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0
+        },
+        "2_GDN_Only_Control": {
+          "n": 30,
+          "score_mean": 3.33,
+          "score_se": 3.33,
+          "hit_pct": 3.33,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 3.45,
+          "dense_grounded_score": 3.45
+        },
+        "3_Official_Qwen4_BF16": {
+          "n": 30,
+          "score_mean": 97.78,
+          "score_se": 2.22,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0
+        },
+        "4_Ctrl_SameBudget_OffArch_BF16": {
+          "n": 30,
+          "score_mean": 97.78,
+          "score_se": 2.22,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0
+        },
+        "5_Ours_HotRepair_QSA_Only_BF16": {
+          "n": 30,
+          "score_mean": 94.44,
+          "score_se": 3.94,
+          "hit_pct": 93.33,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 96.55,
+          "dense_grounded_score": 96.55
+        },
+        "6_Ours_HotRepair_Joint_BF16": {
+          "n": 30,
+          "score_mean": 87.78,
+          "score_se": 5.87,
+          "hit_pct": 86.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 89.66,
+          "dense_grounded_score": 89.66
+        },
+        "7_Official_Qwen4_FP4": {
+          "n": 30,
+          "score_mean": 92.22,
+          "score_se": 4.71,
+          "hit_pct": 93.33,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 96.55,
+          "dense_grounded_score": 95.4
+        },
+        "8_Ours_HotRepair_Joint_FP4": {
+          "n": 30,
+          "score_mean": 94.44,
+          "score_se": 3.94,
+          "hit_pct": 93.33,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 96.55,
+          "dense_grounded_score": 96.55
+        },
+        "9_Official_Qwen4_INT2": {
+          "n": 30,
+          "score_mean": 60.07,
+          "score_se": 8.37,
+          "hit_pct": 56.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 58.62,
+          "dense_grounded_score": 61.0
+        },
+        "10_Ours_HotRepair_Joint_INT2": {
+          "n": 30,
+          "score_mean": 77.78,
+          "score_se": 7.55,
+          "hit_pct": 76.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 79.31,
+          "dense_grounded_score": 79.31
+        }
+      },
+      "paired_tests": {
+        "Joint_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 97.78,
+          "mean_new": 87.78,
+          "delta": -10.0,
+          "se_delta": 5.57,
+          "ci95": [
+            -23.33,
+            0.0
+          ],
+          "boot_p": 0.0816,
+          "hit_delta_pct": -10.0,
+          "mcnemar_p": 0.25,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 100.0,
+            "mean_new": 89.66,
+            "delta": -10.34,
+            "se_delta": 5.76,
+            "ci95": [
+              -24.14,
+              0.0
+            ],
+            "boot_p": 0.0816,
+            "hit_delta_pct": -10.34,
+            "mcnemar_p": 0.25
+          }
+        },
+        "Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+          "n": 30,
+          "mean_base": 97.78,
+          "mean_new": 87.78,
+          "delta": -10.0,
+          "se_delta": 5.57,
+          "ci95": [
+            -23.33,
+            0.0
+          ],
+          "boot_p": 0.0816,
+          "hit_delta_pct": -10.0,
+          "mcnemar_p": 0.25,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 100.0,
+            "mean_new": 89.66,
+            "delta": -10.34,
+            "se_delta": 5.76,
+            "ci95": [
+              -24.14,
+              0.0
+            ],
+            "boot_p": 0.0816,
+            "hit_delta_pct": -10.34,
+            "mcnemar_p": 0.25
+          }
+        },
+        "Joint_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 94.44,
+          "mean_new": 87.78,
+          "delta": -6.67,
+          "se_delta": 4.63,
+          "ci95": [
+            -16.67,
+            0.0
+          ],
+          "boot_p": 0.2554,
+          "hit_delta_pct": -6.67,
+          "mcnemar_p": 0.5,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 96.55,
+            "mean_new": 89.66,
+            "delta": -6.9,
+            "se_delta": 4.79,
+            "ci95": [
+              -17.24,
+              0.0
+            ],
+            "boot_p": 0.2518,
+            "hit_delta_pct": -6.9,
+            "mcnemar_p": 0.5
+          }
+        },
+        "Joint_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 92.22,
+          "mean_new": 94.44,
+          "delta": 2.22,
+          "se_delta": 1.54,
+          "ci95": [
+            0.0,
+            5.56
+          ],
+          "boot_p": 0.2518,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 95.4,
+            "mean_new": 96.55,
+            "delta": 1.15,
+            "se_delta": 1.15,
+            "ci95": [
+              0.0,
+              3.45
+            ],
+            "boot_p": 0.721,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 97.78,
+          "mean_new": 94.44,
+          "delta": -3.33,
+          "se_delta": 3.33,
+          "ci95": [
+            -10.0,
+            0.0
+          ],
+          "boot_p": 0.7024,
+          "hit_delta_pct": -3.33,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 100.0,
+            "mean_new": 96.55,
+            "delta": -3.45,
+            "se_delta": 3.45,
+            "ci95": [
+              -10.34,
+              0.0
+            ],
+            "boot_p": 0.7078,
+            "hit_delta_pct": -3.45,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 60.07,
+          "mean_new": 77.78,
+          "delta": 17.7,
+          "se_delta": 12.1,
+          "ci95": [
+            -5.63,
+            40.45
+          ],
+          "boot_p": 0.1376,
+          "hit_delta_pct": 20.0,
+          "mcnemar_p": 0.17956543,
+          "dense_grounded": {
+            "n": 29,
+            "mean_base": 61.0,
+            "mean_new": 79.31,
+            "delta": 18.31,
+            "se_delta": 12.51,
+            "ci95": [
+              -5.36,
+              41.76
+            ],
+            "boot_p": 0.1344,
+            "hit_delta_pct": 20.69,
+            "mcnemar_p": 0.17956543
+          }
+        }
+      }
+    },
+    "Official_HotpotQA_Hard": {
+      "n_total": 40,
+      "n_dense_grounded": 31,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 40,
+          "score_mean": 81.61,
+          "score_se": 5.81,
+          "hit_pct": 77.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0
+        },
+        "2_GDN_Only_Control": {
+          "n": 40,
+          "score_mean": 32.47,
+          "score_se": 6.91,
+          "hit_pct": 30.0,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 32.26,
+          "dense_grounded_score": 34.79
+        },
+        "3_Official_Qwen4_BF16": {
+          "n": 40,
+          "score_mean": 77.86,
+          "score_se": 6.41,
+          "hit_pct": 75.0,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 93.55,
+          "dense_grounded_score": 93.55
+        },
+        "4_Ctrl_SameBudget_OffArch_BF16": {
+          "n": 40,
+          "score_mean": 78.93,
+          "score_se": 6.41,
+          "hit_pct": 77.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 96.77,
+          "dense_grounded_score": 96.77
+        },
+        "5_Ours_HotRepair_QSA_Only_BF16": {
+          "n": 40,
+          "score_mean": 78.93,
+          "score_se": 6.41,
+          "hit_pct": 77.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 96.77,
+          "dense_grounded_score": 96.77
+        },
+        "6_Ours_HotRepair_Joint_BF16": {
+          "n": 40,
+          "score_mean": 78.3,
+          "score_se": 6.39,
+          "hit_pct": 77.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 96.77,
+          "dense_grounded_score": 96.77
+        },
+        "7_Official_Qwen4_FP4": {
+          "n": 40,
+          "score_mean": 77.14,
+          "score_se": 6.51,
+          "hit_pct": 75.0,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 90.32,
+          "dense_grounded_score": 90.32
+        },
+        "8_Ours_HotRepair_Joint_FP4": {
+          "n": 40,
+          "score_mean": 73.3,
+          "score_se": 6.89,
+          "hit_pct": 72.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 90.32,
+          "dense_grounded_score": 90.32
+        },
+        "9_Official_Qwen4_INT2": {
+          "n": 40,
+          "score_mean": 68.63,
+          "score_se": 7.13,
+          "hit_pct": 67.5,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 80.65,
+          "dense_grounded_score": 82.26
+        },
+        "10_Ours_HotRepair_Joint_INT2": {
+          "n": 40,
+          "score_mean": 76.22,
+          "score_se": 6.38,
+          "hit_pct": 75.0,
+          "dense_grounded_n": 31,
+          "dense_grounded_hit_pct": 90.32,
+          "dense_grounded_score": 90.32
+        }
+      },
+      "paired_tests": {
+        "Joint_BF16_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 77.86,
+          "mean_new": 78.3,
+          "delta": 0.45,
+          "se_delta": 3.61,
+          "ci95": [
+            -7.05,
+            7.95
+          ],
+          "boot_p": 0.9118,
+          "hit_delta_pct": 2.5,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 93.55,
+            "mean_new": 96.77,
+            "delta": 3.23,
+            "se_delta": 3.23,
+            "ci95": [
+              0.0,
+              9.68
+            ],
+            "boot_p": 0.7328,
+            "hit_delta_pct": 3.23,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+          "n": 40,
+          "mean_base": 78.93,
+          "mean_new": 78.3,
+          "delta": -0.62,
+          "se_delta": 0.62,
+          "ci95": [
+            -1.88,
+            0.0
+          ],
+          "boot_p": 0.7188,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 96.77,
+            "mean_new": 96.77,
+            "delta": 0.0,
+            "se_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "boot_p": 1.0,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_BF16_vs_QSA_Only_BF16": {
+          "n": 40,
+          "mean_base": 78.93,
+          "mean_new": 78.3,
+          "delta": -0.62,
+          "se_delta": 0.62,
+          "ci95": [
+            -1.88,
+            0.0
+          ],
+          "boot_p": 0.7188,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 96.77,
+            "mean_new": 96.77,
+            "delta": 0.0,
+            "se_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "boot_p": 1.0,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_FP4": {
+          "n": 40,
+          "mean_base": 77.14,
+          "mean_new": 73.3,
+          "delta": -3.84,
+          "se_delta": 4.45,
+          "ci95": [
+            -12.77,
+            4.38
+          ],
+          "boot_p": 0.385,
+          "hit_delta_pct": -2.5,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 90.32,
+            "mean_new": 90.32,
+            "delta": 0.0,
+            "se_delta": 4.64,
+            "ci95": [
+              -9.68,
+              9.68
+            ],
+            "boot_p": 1.0,
+            "hit_delta_pct": 0.0,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 77.86,
+          "mean_new": 73.3,
+          "delta": -4.55,
+          "se_delta": 5.03,
+          "ci95": [
+            -14.55,
+            5.0
+          ],
+          "boot_p": 0.4546,
+          "hit_delta_pct": -2.5,
+          "mcnemar_p": 1.0,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 93.55,
+            "mean_new": 90.32,
+            "delta": -3.23,
+            "se_delta": 5.65,
+            "ci95": [
+              -16.13,
+              6.45
+            ],
+            "boot_p": 0.7842,
+            "hit_delta_pct": -3.23,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_INT2_vs_Official_INT2": {
+          "n": 40,
+          "mean_base": 68.63,
+          "mean_new": 76.22,
+          "delta": 7.59,
+          "se_delta": 5.34,
+          "ci95": [
+            -2.41,
+            18.39
+          ],
+          "boot_p": 0.1432,
+          "hit_delta_pct": 7.5,
+          "mcnemar_p": 0.375,
+          "dense_grounded": {
+            "n": 31,
+            "mean_base": 82.26,
+            "mean_new": 90.32,
+            "delta": 8.06,
+            "se_delta": 6.6,
+            "ci95": [
+              -4.84,
+              20.97
+            ],
+            "boot_p": 0.2638,
+            "hit_delta_pct": 9.68,
+            "mcnemar_p": 0.375
+          }
+        }
+      }
+    },
+    "Hard_K4_MultiConstraint": {
+      "n_total": 40,
+      "n_dense_grounded": 12,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 40,
+          "score_mean": 30.0,
+          "score_se": 7.34,
+          "hit_pct": 30.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0,
+          "distractor_copy_err_pct": 0.0
+        },
+        "2_GDN_Only_Control": {
+          "n": 40,
+          "score_mean": 0.0,
+          "score_se": 0.0,
+          "hit_pct": 0.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 0.0,
+          "dense_grounded_score": 0.0,
+          "distractor_copy_err_pct": 0.0
+        },
+        "3_Official_Qwen4_BF16": {
+          "n": 40,
+          "score_mean": 55.0,
+          "score_se": 7.97,
+          "hit_pct": 55.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 66.67,
+          "dense_grounded_score": 66.67,
+          "distractor_copy_err_pct": 17.5
+        },
+        "4_Ctrl_SameBudget_OffArch_BF16": {
+          "n": 40,
+          "score_mean": 47.5,
+          "score_se": 8.0,
+          "hit_pct": 47.5,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 58.33,
+          "dense_grounded_score": 58.33,
+          "distractor_copy_err_pct": 7.5
+        },
+        "5_Ours_HotRepair_QSA_Only_BF16": {
+          "n": 40,
+          "score_mean": 52.5,
+          "score_se": 8.0,
+          "hit_pct": 52.5,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 75.0,
+          "dense_grounded_score": 75.0,
+          "distractor_copy_err_pct": 12.5
+        },
+        "6_Ours_HotRepair_Joint_BF16": {
+          "n": 40,
+          "score_mean": 65.0,
+          "score_se": 7.64,
+          "hit_pct": 65.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 83.33,
+          "dense_grounded_score": 83.33,
+          "distractor_copy_err_pct": 5.0
+        },
+        "7_Official_Qwen4_FP4": {
+          "n": 40,
+          "score_mean": 55.0,
+          "score_se": 7.97,
+          "hit_pct": 55.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 66.67,
+          "dense_grounded_score": 66.67,
+          "distractor_copy_err_pct": 15.0
+        },
+        "8_Ours_HotRepair_Joint_FP4": {
+          "n": 40,
+          "score_mean": 65.0,
+          "score_se": 7.64,
+          "hit_pct": 65.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 91.67,
+          "dense_grounded_score": 91.67,
+          "distractor_copy_err_pct": 2.5
+        },
+        "9_Official_Qwen4_INT2": {
+          "n": 40,
+          "score_mean": 0.0,
+          "score_se": 0.0,
+          "hit_pct": 0.0,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 0.0,
+          "dense_grounded_score": 0.0,
+          "distractor_copy_err_pct": 2.5
+        },
+        "10_Ours_HotRepair_Joint_INT2": {
+          "n": 40,
+          "score_mean": 32.5,
+          "score_se": 7.5,
+          "hit_pct": 32.5,
+          "dense_grounded_n": 12,
+          "dense_grounded_hit_pct": 33.33,
+          "dense_grounded_score": 33.33,
+          "distractor_copy_err_pct": 12.5
+        }
+      },
+      "paired_tests": {
+        "Joint_BF16_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 55.0,
+          "mean_new": 65.0,
+          "delta": 10.0,
+          "se_delta": 6.98,
+          "ci95": [
+            -2.5,
+            22.5
+          ],
+          "boot_p": 0.2074,
+          "hit_delta_pct": 10.0,
+          "mcnemar_p": 0.2890625,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 66.67,
+            "mean_new": 83.33,
+            "delta": 16.67,
+            "se_delta": 11.24,
+            "ci95": [
+              0.0,
+              41.67
+            ],
+            "boot_p": 0.2268,
+            "hit_delta_pct": 16.67,
+            "mcnemar_p": 0.5
+          }
+        },
+        "Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+          "n": 40,
+          "mean_base": 47.5,
+          "mean_new": 65.0,
+          "delta": 17.5,
+          "se_delta": 6.08,
+          "ci95": [
+            7.5,
+            30.0
+          ],
+          "boot_p": 0.0014,
+          "hit_delta_pct": 17.5,
+          "mcnemar_p": 0.015625,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 58.33,
+            "mean_new": 83.33,
+            "delta": 25.0,
+            "se_delta": 13.06,
+            "ci95": [
+              0.0,
+              50.0
+            ],
+            "boot_p": 0.063,
+            "hit_delta_pct": 25.0,
+            "mcnemar_p": 0.25
+          }
+        },
+        "Joint_BF16_vs_QSA_Only_BF16": {
+          "n": 40,
+          "mean_base": 52.5,
+          "mean_new": 65.0,
+          "delta": 12.5,
+          "se_delta": 8.16,
+          "ci95": [
+            -2.5,
+            27.5
+          ],
+          "boot_p": 0.1606,
+          "hit_delta_pct": 12.5,
+          "mcnemar_p": 0.2265625,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 75.0,
+            "mean_new": 83.33,
+            "delta": 8.33,
+            "se_delta": 8.33,
+            "ci95": [
+              0.0,
+              25.0
+            ],
+            "boot_p": 0.7142,
+            "hit_delta_pct": 8.33,
+            "mcnemar_p": 1.0
+          }
+        },
+        "Joint_FP4_vs_Official_FP4": {
+          "n": 40,
+          "mean_base": 55.0,
+          "mean_new": 65.0,
+          "delta": 10.0,
+          "se_delta": 7.84,
+          "ci95": [
+            -5.0,
+            25.0
+          ],
+          "boot_p": 0.26,
+          "hit_delta_pct": 10.0,
+          "mcnemar_p": 0.34375,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 66.67,
+            "mean_new": 91.67,
+            "delta": 25.0,
+            "se_delta": 13.06,
+            "ci95": [
+              0.0,
+              50.0
+            ],
+            "boot_p": 0.0618,
+            "hit_delta_pct": 25.0,
+            "mcnemar_p": 0.25
+          }
+        },
+        "Joint_FP4_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 55.0,
+          "mean_new": 65.0,
+          "delta": 10.0,
+          "se_delta": 7.84,
+          "ci95": [
+            -5.0,
+            25.0
+          ],
+          "boot_p": 0.2526,
+          "hit_delta_pct": 10.0,
+          "mcnemar_p": 0.34375,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 66.67,
+            "mean_new": 91.67,
+            "delta": 25.0,
+            "se_delta": 13.06,
+            "ci95": [
+              0.0,
+              50.0
+            ],
+            "boot_p": 0.0618,
+            "hit_delta_pct": 25.0,
+            "mcnemar_p": 0.25
+          }
+        },
+        "Joint_INT2_vs_Official_INT2": {
+          "n": 40,
+          "mean_base": 0.0,
+          "mean_new": 32.5,
+          "delta": 32.5,
+          "se_delta": 7.5,
+          "ci95": [
+            17.5,
+            47.5
+          ],
+          "boot_p": 0.0,
+          "hit_delta_pct": 32.5,
+          "mcnemar_p": 0.00024414,
+          "dense_grounded": {
+            "n": 12,
+            "mean_base": 0.0,
+            "mean_new": 33.33,
+            "delta": 33.33,
+            "se_delta": 14.21,
+            "ci95": [
+              8.33,
+              58.33
+            ],
+            "boot_p": 0.0162,
+            "hit_delta_pct": 33.33,
+            "mcnemar_p": 0.125
+          }
+        }
+      }
+    },
+    "Hard_RepoCode_and_3Hop": {
+      "n_total": 50,
+      "n_dense_grounded": 50,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 50,
+          "score_mean": 100.0,
+          "score_se": 0.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 100.0,
+          "dense_grounded_score": 100.0,
+          "distractor_copy_err_pct": 0.0
+        },
+        "2_GDN_Only_Control": {
+          "n": 50,
+          "score_mean": 0.0,
+          "score_se": 0.0,
+          "hit_pct": 0.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 0.0,
+          "dense_grounded_score": 0.0,
+          "distractor_copy_err_pct": 0.0
+        },
+        "3_Official_Qwen4_BF16": {
+          "n": 50,
+          "score_mean": 78.0,
+          "score_se": 5.92,
+          "hit_pct": 78.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 78.0,
+          "dense_grounded_score": 78.0,
+          "distractor_copy_err_pct": 20.0
+        },
+        "4_Ctrl_SameBudget_OffArch_BF16": {
+          "n": 50,
+          "score_mean": 78.0,
+          "score_se": 5.92,
+          "hit_pct": 78.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 78.0,
+          "dense_grounded_score": 78.0,
+          "distractor_copy_err_pct": 20.0
+        },
+        "5_Ours_HotRepair_QSA_Only_BF16": {
+          "n": 50,
+          "score_mean": 80.0,
+          "score_se": 5.71,
+          "hit_pct": 80.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 80.0,
+          "dense_grounded_score": 80.0,
+          "distractor_copy_err_pct": 20.0
+        },
+        "6_Ours_HotRepair_Joint_BF16": {
+          "n": 50,
+          "score_mean": 92.0,
+          "score_se": 3.88,
+          "hit_pct": 92.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 92.0,
+          "dense_grounded_score": 92.0,
+          "distractor_copy_err_pct": 4.0
+        },
+        "7_Official_Qwen4_FP4": {
+          "n": 50,
+          "score_mean": 76.0,
+          "score_se": 6.1,
+          "hit_pct": 76.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 76.0,
+          "dense_grounded_score": 76.0,
+          "distractor_copy_err_pct": 14.0
+        },
+        "8_Ours_HotRepair_Joint_FP4": {
+          "n": 50,
+          "score_mean": 90.0,
+          "score_se": 4.29,
+          "hit_pct": 90.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 90.0,
+          "dense_grounded_score": 90.0,
+          "distractor_copy_err_pct": 10.0
+        },
+        "9_Official_Qwen4_INT2": {
+          "n": 50,
+          "score_mean": 22.0,
+          "score_se": 5.92,
+          "hit_pct": 22.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 22.0,
+          "dense_grounded_score": 22.0,
+          "distractor_copy_err_pct": 34.0
+        },
+        "10_Ours_HotRepair_Joint_INT2": {
+          "n": 50,
+          "score_mean": 36.0,
+          "score_se": 6.86,
+          "hit_pct": 36.0,
+          "dense_grounded_n": 50,
+          "dense_grounded_hit_pct": 36.0,
+          "dense_grounded_score": 36.0,
+          "distractor_copy_err_pct": 58.0
+        }
+      },
+      "paired_tests": {
+        "Joint_BF16_vs_Official_BF16": {
+          "n": 50,
+          "mean_base": 78.0,
+          "mean_new": 92.0,
+          "delta": 14.0,
+          "se_delta": 5.72,
+          "ci95": [
+            4.0,
+            26.0
+          ],
+          "boot_p": 0.014,
+          "hit_delta_pct": 14.0,
+          "mcnemar_p": 0.0390625,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 78.0,
+            "mean_new": 92.0,
+            "delta": 14.0,
+            "se_delta": 5.72,
+            "ci95": [
+              4.0,
+              26.0
+            ],
+            "boot_p": 0.014,
+            "hit_delta_pct": 14.0,
+            "mcnemar_p": 0.0390625
+          }
+        },
+        "Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+          "n": 50,
+          "mean_base": 78.0,
+          "mean_new": 92.0,
+          "delta": 14.0,
+          "se_delta": 4.96,
+          "ci95": [
+            6.0,
+            24.0
+          ],
+          "boot_p": 0.0016,
+          "hit_delta_pct": 14.0,
+          "mcnemar_p": 0.015625,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 78.0,
+            "mean_new": 92.0,
+            "delta": 14.0,
+            "se_delta": 4.96,
+            "ci95": [
+              6.0,
+              24.0
+            ],
+            "boot_p": 0.0016,
+            "hit_delta_pct": 14.0,
+            "mcnemar_p": 0.015625
+          }
+        },
+        "Joint_BF16_vs_QSA_Only_BF16": {
+          "n": 50,
+          "mean_base": 80.0,
+          "mean_new": 92.0,
+          "delta": 12.0,
+          "se_delta": 4.64,
+          "ci95": [
+            4.0,
+            22.0
+          ],
+          "boot_p": 0.003,
+          "hit_delta_pct": 12.0,
+          "mcnemar_p": 0.03125,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 80.0,
+            "mean_new": 92.0,
+            "delta": 12.0,
+            "se_delta": 4.64,
+            "ci95": [
+              4.0,
+              22.0
+            ],
+            "boot_p": 0.003,
+            "hit_delta_pct": 12.0,
+            "mcnemar_p": 0.03125
+          }
+        },
+        "Joint_FP4_vs_Official_FP4": {
+          "n": 50,
+          "mean_base": 76.0,
+          "mean_new": 90.0,
+          "delta": 14.0,
+          "se_delta": 5.72,
+          "ci95": [
+            4.0,
+            26.0
+          ],
+          "boot_p": 0.0124,
+          "hit_delta_pct": 14.0,
+          "mcnemar_p": 0.0390625,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 76.0,
+            "mean_new": 90.0,
+            "delta": 14.0,
+            "se_delta": 5.72,
+            "ci95": [
+              4.0,
+              26.0
+            ],
+            "boot_p": 0.0124,
+            "hit_delta_pct": 14.0,
+            "mcnemar_p": 0.0390625
+          }
+        },
+        "Joint_FP4_vs_Official_BF16": {
+          "n": 50,
+          "mean_base": 78.0,
+          "mean_new": 90.0,
+          "delta": 12.0,
+          "se_delta": 5.45,
+          "ci95": [
+            2.0,
+            22.0
+          ],
+          "boot_p": 0.0316,
+          "hit_delta_pct": 12.0,
+          "mcnemar_p": 0.0703125,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 78.0,
+            "mean_new": 90.0,
+            "delta": 12.0,
+            "se_delta": 5.45,
+            "ci95": [
+              2.0,
+              22.0
+            ],
+            "boot_p": 0.0316,
+            "hit_delta_pct": 12.0,
+            "mcnemar_p": 0.0703125
+          }
+        },
+        "Joint_INT2_vs_Official_INT2": {
+          "n": 50,
+          "mean_base": 22.0,
+          "mean_new": 36.0,
+          "delta": 14.0,
+          "se_delta": 7.56,
+          "ci95": [
+            0.0,
+            28.0
+          ],
+          "boot_p": 0.0788,
+          "hit_delta_pct": 14.0,
+          "mcnemar_p": 0.11846924,
+          "dense_grounded": {
+            "n": 50,
+            "mean_base": 22.0,
+            "mean_new": 36.0,
+            "delta": 14.0,
+            "se_delta": 7.56,
+            "ci95": [
+              0.0,
+              28.0
+            ],
+            "boot_p": 0.0788,
+            "hit_delta_pct": 14.0,
+            "mcnemar_p": 0.11846924
+          }
+        }
+      }
+    }
+  },
+  "repaired_badcase_autopsies": [
+    {
+      "benchmark": "Official_SWDE_RawHTML",
+      "question": "Question: In `HTML_126`, what is the exact value of `category`? Output ONLY the short value.",
+      "gold": "Feature",
+      "dense_bf16": "Feature",
+      "official_bf16": "The Jungle Book",
+      "ctrl_offarch_bf16": "Feature",
+      "ours_qsa_only_bf16": "The Legend of Hell House is a Horror",
+      "ours_joint_qsa_moe_bf16": "Feature",
+      "official_fp4": "The Legend of Hell House is a **",
+      "ours_joint_fp4": "Feature",
+      "official_int2": "History & Classical",
+      "ours_joint_int2": "The value of `category` is **",
+      "forensics": {
+        "gold_blocks": [
+          31,
+          32,
+          149,
+          150,
+          205,
+          206,
+          283,
+          284
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 59,
+                "txt": "\n\n[HTML_"
+              },
+              {
+                "g": 5,
+                "txt": "\n﻿ Change of"
+              },
+              {
+                "g": 45,
+                "txt": ". John Carpenter ("
+              },
+              {
+                "g": 847,
+                "txt": " 12–"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 5,
+                "txt": "\n﻿ Change of"
+              },
+              {
+                "g": 59,
+                "txt": "\n\n[HTML_"
+              },
+              {
+                "g": 33,
+                "txt": "Type: Drama\n"
+              },
+              {
+                "g": 45,
+                "txt": ". John Carpenter ("
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                81,
+                231,
+                179,
+                10,
+                18,
+                255,
+                74
+              ],
+              "official_sparse": [
+                19,
+                81,
+                231,
+                179,
+                10,
+                18,
+                74,
+                78
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                81,
+                231,
+                179,
+                10,
+                18,
+                78,
+                95
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 88,
+                "txt": ": NR\nCategory"
+              },
+              {
+                "g": 404,
+                "txt": " Rating: R ("
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 88,
+                "txt": ": NR\nCategory"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 31,
+                "txt": " R\nCategory:"
+              },
+              {
+                "g": 89,
+                "txt": ": Documentary\nGenre"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                211,
+                8,
+                87,
+                52,
+                90,
+                51,
+                44,
+                77
+              ],
+              "official_sparse": [
+                211,
+                154,
+                77,
+                52,
+                2,
+                8,
+                212,
+                251
+              ],
+              "ours_hotrepair_joint": [
+                211,
+                8,
+                51,
+                90,
+                154,
+                52,
+                251,
+                44
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 88,
+                "txt": ": NR\nCategory"
+              },
+              {
+                "g": 89,
+                "txt": ": Documentary\nGenre"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 89,
+                "txt": ": Documentary\nGenre"
+              },
+              {
+                "g": 88,
+                "txt": ": NR\nCategory"
+              },
+              {
+                "g": 32,
+                "txt": " Feature\nGenre/"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                58,
+                90,
+                148,
+                164,
+                171,
+                180,
+                88,
+                46
+              ],
+              "official_sparse": [
+                171,
+                148,
+                58,
+                90,
+                139,
+                63,
+                88,
+                96
+              ],
+              "ours_hotrepair_joint": [
+                171,
+                148,
+                139,
+                88,
+                58,
+                63,
+                180,
+                90
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 410,
+                "txt": ": Drama\nFil"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 32,
+                "txt": " Feature\nGenre/"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                84,
+                26,
+                156,
+                20,
+                187,
+                2,
+                85,
+                179
+              ],
+              "official_sparse": [
+                26,
+                84,
+                20,
+                179,
+                187,
+                180,
+                51,
+                156
+              ],
+              "ours_hotrepair_joint": [
+                26,
+                84,
+                20,
+                187,
+                156,
+                179,
+                51,
+                204
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 410,
+                "txt": ": Drama\nFil"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 32,
+                "txt": " Feature\nGenre/"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                42,
+                93,
+                172,
+                244,
+                82,
+                87,
+                45,
+                79
+              ],
+              "official_sparse": [
+                42,
+                82,
+                172,
+                93,
+                4,
+                123,
+                3,
+                179
+              ],
+              "ours_hotrepair_joint": [
+                42,
+                93,
+                172,
+                82,
+                4,
+                250,
+                123,
+                179
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 379,
+                "txt": " Genres\nLists"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 412,
+                "txt": " for TV, Color"
+              },
+              {
+                "g": 408,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 337,
+                "txt": "\nCategory: Feature"
+              },
+              {
+                "g": 32,
+                "txt": " Feature\nGenre/"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                253,
+                126,
+                128,
+                34,
+                208,
+                218,
+                4,
+                152
+              ],
+              "official_sparse": [
+                128,
+                152,
+                253,
+                208,
+                236,
+                206,
+                84,
+                255
+              ],
+              "ours_hotrepair_joint": [
+                128,
+                253,
+                208,
+                152,
+                218,
+                255,
+                206,
+                247
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Official_HotpotQA_Hard",
+      "question": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+      "gold": "keyboard function keys",
+      "dense_bf16": "the keyboard function keys",
+      "official_bf16": "Apple Remote",
+      "ctrl_offarch_bf16": "the keyboard function keys",
+      "ours_qsa_only_bf16": "The keyboard function keys",
+      "ours_joint_qsa_moe_bf16": "the keyboard function keys",
+      "official_fp4": "The keyboard function keys",
+      "ours_joint_fp4": "The keyboard function keys",
+      "official_int2": "Front Row",
+      "ours_joint_int2": "**A computer** — specifically, iTunes",
+      "forensics": {
+        "gold_blocks": [
+          144
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 1,
+                "txt": " the encyclo"
+              },
+              {
+                "g": 784,
+                "txt": "\n\n\n[Arch"
+              },
+              {
+                "g": 19,
+                "txt": "### 20"
+              },
+              {
+                "g": 669,
+                "txt": ", a VCR"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 1,
+                "txt": " the encyclo"
+              },
+              {
+                "g": 784,
+                "txt": "\n\n\n[Arch"
+              },
+              {
+                "g": 19,
+                "txt": "### 20"
+              },
+              {
+                "g": 18,
+                "txt": "Pooh\".\n\n"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                81,
+                231,
+                10,
+                74,
+                255,
+                179,
+                159
+              ],
+              "official_sparse": [
+                19,
+                81,
+                10,
+                231,
+                179,
+                74,
+                255,
+                159
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                81,
+                231,
+                10,
+                74,
+                255,
+                159,
+                179
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 647,
+                "txt": " to operate various brands"
+              },
+              {
+                "g": 671,
+                "txt": " to operate various brands"
+              },
+              {
+                "g": 666,
+                "txt": " control other devices beyond"
+              },
+              {
+                "g": 799,
+                "txt": "QuickBooks sponsored a"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 647,
+                "txt": " to operate various brands"
+              },
+              {
+                "g": 136,
+                "txt": " 10-foot"
+              },
+              {
+                "g": 135,
+                "txt": " the Internet through a"
+              },
+              {
+                "g": 656,
+                "txt": " high-end universal rem"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                34,
+                172,
+                2,
+                45,
+                51,
+                251,
+                80
+              ],
+              "official_sparse": [
+                77,
+                172,
+                34,
+                51,
+                80,
+                110,
+                2,
+                173
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                51,
+                2,
+                34,
+                45,
+                251,
+                87,
+                173
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 685,
+                "txt": " Remote\nThe Apple"
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 686,
+                "txt": " Remote is a remote"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 140,
+                "txt": " software relies on iTunes"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                40,
+                138,
+                163,
+                131,
+                46,
+                197,
+                88,
+                214
+              ],
+              "official_sparse": [
+                138,
+                163,
+                40,
+                171,
+                88,
+                214,
+                197,
+                131
+              ],
+              "ours_hotrepair_joint": [
+                40,
+                138,
+                171,
+                214,
+                90,
+                131,
+                88,
+                197
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              },
+              {
+                "g": 138,
+                "txt": " to Windows Media Center"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              },
+              {
+                "g": 138,
+                "txt": " to Windows Media Center"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                84,
+                96,
+                43,
+                138,
+                77,
+                75,
+                164,
+                2
+              ],
+              "official_sparse": [
+                84,
+                75,
+                138,
+                96,
+                180,
+                181,
+                54,
+                136
+              ],
+              "ours_hotrepair_joint": [
+                84,
+                138,
+                77,
+                96,
+                128,
+                137,
+                54,
+                43
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              },
+              {
+                "g": 645,
+                "txt": " is a remote control"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              },
+              {
+                "g": 138,
+                "txt": " to Windows Media Center"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                26,
+                195,
+                46,
+                225,
+                42,
+                180,
+                185,
+                123
+              ],
+              "official_sparse": [
+                26,
+                195,
+                36,
+                42,
+                180,
+                46,
+                225,
+                229
+              ],
+              "ours_hotrepair_joint": [
+                26,
+                195,
+                185,
+                42,
+                180,
+                36,
+                46,
+                208
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 644,
+                "txt": "\nA universal remote"
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 143,
+                "txt": " Apple Remote or the"
+              },
+              {
+                "g": 144,
+                "txt": " keyboard function keys."
+              },
+              {
+                "g": 142,
+                "txt": " is controlled by an"
+              },
+              {
+                "g": 138,
+                "txt": " to Windows Media Center"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                128,
+                208,
+                193,
+                140,
+                253,
+                218,
+                206,
+                255
+              ],
+              "official_sparse": [
+                128,
+                208,
+                206,
+                135,
+                218,
+                230,
+                193,
+                140
+              ],
+              "ours_hotrepair_joint": [
+                128,
+                208,
+                206,
+                218,
+                140,
+                34,
+                193,
+                253
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_K4_MultiConstraint",
+      "question": "Question: What 4-digit `pin` matches svc=vault_11, reg=us_east, mode=sync_io, AND auth=psk_raw? Output ONLY the 4-digit number.",
+      "gold": "6019",
+      "dense_bf16": "6019",
+      "official_bf16": "2830",
+      "ctrl_offarch_bf16": "**2830**",
+      "ours_qsa_only_bf16": "6019",
+      "ours_joint_qsa_moe_bf16": "6019",
+      "official_fp4": "No matching entry exists in the",
+      "ours_joint_fp4": "2830",
+      "official_int2": "We need to find the entry",
+      "ours_joint_int2": "We need to find the entry",
+      "forensics": {
+        "gold_blocks": [
+          48
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              },
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1,
+                "txt": "Cluster Routing Security Ledger"
+              },
+              {
+                "g": 12,
+                "txt": "Entry 00"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              },
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 31,
+                "txt": " 003"
+              },
+              {
+                "g": 21,
+                "txt": "\nEntry 0"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                74,
+                107,
+                139,
+                126
+              ],
+              "official_sparse": [
+                19,
+                231,
+                162,
+                81,
+                107,
+                44,
+                74,
+                139
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                162,
+                107,
+                74,
+                139,
+                44
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 1100,
+                "txt": "001\n"
+              },
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              },
+              {
+                "g": 1089,
+                "txt": "0 | node="
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1089,
+                "txt": "0 | node="
+              },
+              {
+                "g": 1100,
+                "txt": "001\n"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                211,
+                45,
+                51,
+                7,
+                169,
+                229
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                45,
+                252,
+                44,
+                211,
+                229
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                51,
+                45,
+                211,
+                229,
+                228,
+                44
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 30,
+                "txt": "00\nEntry"
+              },
+              {
+                "g": 21,
+                "txt": "\nEntry 0"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 408,
+                "txt": "2\nEntry "
+              },
+              {
+                "g": 30,
+                "txt": "00\nEntry"
+              },
+              {
+                "g": 398,
+                "txt": "801\n"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                60,
+                164,
+                58,
+                63,
+                140,
+                118,
+                168,
+                34
+              ],
+              "official_sparse": [
+                164,
+                227,
+                58,
+                63,
+                51,
+                140,
+                150,
+                57
+              ],
+              "ours_hotrepair_joint": [
+                58,
+                164,
+                51,
+                211,
+                63,
+                60,
+                172,
+                174
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 417,
+                "txt": "830\n"
+              },
+              {
+                "g": 121,
+                "txt": "=609"
+              },
+              {
+                "g": 84,
+                "txt": "=605"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 121,
+                "txt": "=609"
+              },
+              {
+                "g": 417,
+                "txt": "830\n"
+              },
+              {
+                "g": 20,
+                "txt": "8107"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 37.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                93,
+                3,
+                31,
+                117,
+                87,
+                118,
+                234
+              ],
+              "official_sparse": [
+                231,
+                207,
+                93,
+                87,
+                75,
+                143,
+                156,
+                120
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                75,
+                93,
+                143,
+                87,
+                239,
+                31,
+                120
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 417,
+                "txt": "830\n"
+              },
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 426,
+                "txt": "2831"
+              },
+              {
+                "g": 398,
+                "txt": "801\n"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 417,
+                "txt": "830\n"
+              },
+              {
+                "g": 426,
+                "txt": "2831"
+              },
+              {
+                "g": 121,
+                "txt": "=609"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                115,
+                232,
+                70,
+                119,
+                251,
+                211,
+                134,
+                68
+              ],
+              "official_sparse": [
+                48,
+                119,
+                232,
+                115,
+                70,
+                251,
+                134,
+                68
+              ],
+              "ours_hotrepair_joint": [
+                232,
+                119,
+                251,
+                115,
+                70,
+                211,
+                48,
+                68
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 426,
+                "txt": "2831"
+              },
+              {
+                "g": 965,
+                "txt": "=283"
+              },
+              {
+                "g": 417,
+                "txt": "830\n"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 417,
+                "txt": "830\n"
+              },
+              {
+                "g": 426,
+                "txt": "2831"
+              },
+              {
+                "g": 965,
+                "txt": "=283"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 37.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                236,
+                152,
+                34,
+                253,
+                202,
+                247,
+                133,
+                20
+              ],
+              "official_sparse": [
+                236,
+                202,
+                89,
+                253,
+                34,
+                152,
+                214,
+                206
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                138,
+                202,
+                140,
+                214,
+                247,
+                89,
+                34
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_K4_MultiConstraint",
+      "question": "Question: What 4-digit `pin` matches svc=vault_20, reg=ap_south, mode=batch_q, AND auth=mtls_v2? Output ONLY the 4-digit number.",
+      "gold": "6190",
+      "dense_bf16": "6190",
+      "official_bf16": "6342",
+      "ctrl_offarch_bf16": "6038",
+      "ours_qsa_only_bf16": "6038",
+      "ours_joint_qsa_moe_bf16": "6190",
+      "official_fp4": "6190",
+      "ours_joint_fp4": "6190",
+      "official_int2": "I cannot fulfill this request.",
+      "ours_joint_int2": "6038",
+      "forensics": {
+        "gold_blocks": [
+          214
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              },
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1,
+                "txt": "Cluster Routing Security Ledger"
+              },
+              {
+                "g": 12,
+                "txt": "Entry 00"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              },
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 930,
+                "txt": "0 | svc=v"
+              },
+              {
+                "g": 21,
+                "txt": "\nEntry 0"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                162,
+                81,
+                74,
+                107,
+                139,
+                44
+              ],
+              "official_sparse": [
+                19,
+                162,
+                231,
+                81,
+                44,
+                107,
+                139,
+                74
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                162,
+                74,
+                107,
+                139,
+                44
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1089,
+                "txt": "0 | node="
+              },
+              {
+                "g": 1100,
+                "txt": "001\n"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 1100,
+                "txt": "001\n"
+              },
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              },
+              {
+                "g": 1089,
+                "txt": "0 | node="
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                211,
+                7,
+                51,
+                87,
+                229,
+                45,
+                89
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                252,
+                44,
+                45,
+                211,
+                229
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                51,
+                45,
+                87,
+                211,
+                229,
+                44,
+                198
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 770,
+                "txt": "803\n"
+              },
+              {
+                "g": 1100,
+                "txt": "001\n"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 1088,
+                "txt": "Audit 00"
+              },
+              {
+                "g": 930,
+                "txt": "0 | svc=v"
+              },
+              {
+                "g": 1094,
+                "txt": "0\nAudit "
+              },
+              {
+                "g": 2,
+                "txt": "]\nEntry "
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                164,
+                140,
+                60,
+                58,
+                63,
+                211,
+                51,
+                174
+              ],
+              "official_sparse": [
+                63,
+                51,
+                58,
+                164,
+                140,
+                60,
+                118,
+                150
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                51,
+                211,
+                174,
+                58,
+                63,
+                57,
+                221
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 66,
+                "txt": "=603"
+              },
+              {
+                "g": 214,
+                "txt": "190\n"
+              },
+              {
+                "g": 287,
+                "txt": " pin=62"
+              },
+              {
+                "g": 937,
+                "txt": "=332"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 214,
+                "txt": "190\n"
+              },
+              {
+                "g": 66,
+                "txt": "=603"
+              },
+              {
+                "g": 30,
+                "txt": "00\nEntry"
+              },
+              {
+                "g": 48,
+                "txt": "019\n"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 25.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                207,
+                93,
+                32,
+                117,
+                189,
+                103,
+                173
+              ],
+              "official_sparse": [
+                231,
+                75,
+                87,
+                93,
+                207,
+                176,
+                189,
+                118
+              ],
+              "ours_hotrepair_joint": [
+                207,
+                176,
+                75,
+                231,
+                239,
+                87,
+                143,
+                120
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 214,
+                "txt": "190\n"
+              },
+              {
+                "g": 66,
+                "txt": "=603"
+              },
+              {
+                "g": 435,
+                "txt": "2859"
+              },
+              {
+                "g": 584,
+                "txt": "3091"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 66,
+                "txt": "=603"
+              },
+              {
+                "g": 214,
+                "txt": "190\n"
+              },
+              {
+                "g": 48,
+                "txt": "019\n"
+              },
+              {
+                "g": 287,
+                "txt": " pin=62"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                119,
+                251,
+                70,
+                115,
+                176,
+                48,
+                68,
+                202
+              ],
+              "official_sparse": [
+                119,
+                115,
+                232,
+                70,
+                48,
+                211,
+                68,
+                176
+              ],
+              "ours_hotrepair_joint": [
+                119,
+                48,
+                232,
+                176,
+                70,
+                115,
+                211,
+                68
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 1111,
+                "txt": " status=IDLE"
+              },
+              {
+                "g": 50,
+                "txt": "5 | svc=v"
+              },
+              {
+                "g": 733,
+                "txt": "3323"
+              },
+              {
+                "g": 435,
+                "txt": "2859"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 66,
+                "txt": "=603"
+              },
+              {
+                "g": 435,
+                "txt": "2859"
+              },
+              {
+                "g": 937,
+                "txt": "=332"
+              },
+              {
+                "g": 287,
+                "txt": " pin=62"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                236,
+                152,
+                253,
+                34,
+                128,
+                202,
+                104,
+                84
+              ],
+              "official_sparse": [
+                202,
+                89,
+                152,
+                84,
+                206,
+                253,
+                236,
+                133
+              ],
+              "ours_hotrepair_joint": [
+                202,
+                152,
+                206,
+                89,
+                236,
+                30,
+                104,
+                133
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: In class `ShardController_125`, what 4-digit integer does `validate()` return? Output ONLY the 4-digit number.",
+      "gold": "3297",
+      "dense_bf16": "3297",
+      "official_bf16": "3245",
+      "ctrl_offarch_bf16": "3297",
+      "ours_qsa_only_bf16": "3297",
+      "ours_joint_qsa_moe_bf16": "3297",
+      "official_fp4": "3297",
+      "ours_joint_fp4": "3297",
+      "official_int2": "3284",
+      "ours_joint_int2": "3102",
+      "forensics": {
+        "gold_blocks": [
+          238,
+          239
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 15,
+                "txt": "\n            return "
+              },
+              {
+                "g": 11,
+                "txt": "            return 3"
+              },
+              {
+                "g": 42,
+                "txt": " commit(self) ->"
+              },
+              {
+                "g": 25,
+                "txt": "\n            return "
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 15,
+                "txt": "\n            return "
+              },
+              {
+                "g": 11,
+                "txt": "            return 3"
+              },
+              {
+                "g": 42,
+                "txt": " commit(self) ->"
+              },
+              {
+                "g": 649,
+                "txt": "2\n    |"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                162,
+                81,
+                139,
+                107,
+                126,
+                44
+              ],
+              "official_sparse": [
+                19,
+                231,
+                162,
+                81,
+                139,
+                44,
+                126,
+                74
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                162,
+                81,
+                139,
+                44,
+                107,
+                126
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 15,
+                "txt": "\n            return "
+              },
+              {
+                "g": 42,
+                "txt": " commit(self) ->"
+              },
+              {
+                "g": 647,
+                "txt": ":\n            return"
+              },
+              {
+                "g": 2,
+                "txt": "    |  |"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 649,
+                "txt": "2\n    |"
+              },
+              {
+                "g": 2,
+                "txt": "    |  |"
+              },
+              {
+                "g": 647,
+                "txt": ":\n            return"
+              },
+              {
+                "g": 15,
+                "txt": "\n            return "
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                51,
+                252,
+                8,
+                45,
+                178,
+                107
+              ],
+              "official_sparse": [
+                77,
+                252,
+                87,
+                45,
+                107,
+                51,
+                169,
+                8
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                51,
+                252,
+                45,
+                107,
+                8,
+                193
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 26,
+                "txt": "3115"
+              },
+              {
+                "g": 12,
+                "txt": "102\n"
+              },
+              {
+                "g": 16,
+                "txt": "3107"
+              },
+              {
+                "g": 40,
+                "txt": " 312"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 26,
+                "txt": "3115"
+              },
+              {
+                "g": 12,
+                "txt": "102\n"
+              },
+              {
+                "g": 16,
+                "txt": "3107"
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                164,
+                60,
+                63,
+                118,
+                140,
+                150,
+                58,
+                90
+              ],
+              "official_sparse": [
+                164,
+                58,
+                57,
+                139,
+                140,
+                204,
+                51,
+                63
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                118,
+                60,
+                228,
+                58,
+                63,
+                34,
+                150
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 26,
+                "txt": "3115"
+              },
+              {
+                "g": 12,
+                "txt": "102\n"
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              },
+              {
+                "g": 16,
+                "txt": "3107"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 239,
+                "txt": "97\n       "
+              },
+              {
+                "g": 243,
+                "txt": "302\n"
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              },
+              {
+                "g": 238,
+                "txt": " return 32"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                93,
+                207,
+                31,
+                117,
+                103,
+                173,
+                75
+              ],
+              "official_sparse": [
+                207,
+                231,
+                93,
+                103,
+                3,
+                125,
+                31,
+                75
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                93,
+                75,
+                31,
+                207,
+                121,
+                117,
+                189
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 26,
+                "txt": "3115"
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              },
+              {
+                "g": 12,
+                "txt": "102\n"
+              },
+              {
+                "g": 178,
+                "txt": "3245"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 239,
+                "txt": "97\n       "
+              },
+              {
+                "g": 243,
+                "txt": "302\n"
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              },
+              {
+                "g": 26,
+                "txt": "3115"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                119,
+                251,
+                70,
+                115,
+                48,
+                216,
+                55,
+                134
+              ],
+              "official_sparse": [
+                119,
+                70,
+                115,
+                251,
+                48,
+                134,
+                55,
+                9
+              ],
+              "ours_hotrepair_joint": [
+                119,
+                70,
+                115,
+                251,
+                87,
+                216,
+                232,
+                134
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 26,
+                "txt": "3115"
+              },
+              {
+                "g": 178,
+                "txt": "3245"
+              },
+              {
+                "g": 360,
+                "txt": "01\n       "
+              },
+              {
+                "g": 57,
+                "txt": "3141"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 243,
+                "txt": "302\n"
+              },
+              {
+                "g": 239,
+                "txt": "97\n       "
+              },
+              {
+                "g": 40,
+                "txt": " 312"
+              },
+              {
+                "g": 541,
+                "txt": "3557"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                140,
+                19,
+                167,
+                202,
+                89,
+                47,
+                150,
+                28
+              ],
+              "official_sparse": [
+                138,
+                19,
+                202,
+                152,
+                140,
+                89,
+                253,
+                61
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                140,
+                47,
+                28,
+                179,
+                167,
+                89,
+                202
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_201` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "4137",
+      "dense_bf16": "4137",
+      "official_bf16": "4100",
+      "ctrl_offarch_bf16": "4137",
+      "ours_qsa_only_bf16": "4100",
+      "ours_joint_qsa_moe_bf16": "4137",
+      "official_fp4": "4100",
+      "ours_joint_fp4": "4137",
+      "official_int2": "4099",
+      "ours_joint_int2": "4618",
+      "forensics": {
+        "gold_blocks": [
+          922
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 18,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 311,
+                "txt": " Denver Bron\n\nFac"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 18,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 942,
+                "txt": " ni\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                139,
+                74,
+                44,
+                105
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                105,
+                139,
+                74
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                139,
+                74,
+                107,
+                162
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 651,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 638,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 942,
+                "txt": " ni\n\n\n["
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 651,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 638,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 942,
+                "txt": " ni\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                229,
+                45,
+                44,
+                107
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                8,
+                44,
+                229,
+                45,
+                107
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                229,
+                44,
+                107,
+                8,
+                51,
+                193,
+                228
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              },
+              {
+                "g": 652,
+                "txt": "396`"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 302,
+                "txt": " Mercer_00"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                164,
+                63,
+                58,
+                221,
+                118,
+                140,
+                150,
+                124
+              ],
+              "official_sparse": [
+                164,
+                63,
+                58,
+                150,
+                221,
+                60,
+                57,
+                118
+              ],
+              "ours_hotrepair_joint": [
+                63,
+                164,
+                60,
+                58,
+                150,
+                168,
+                221,
+                211
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 933,
+                "txt": " `491"
+              },
+              {
+                "g": 794,
+                "txt": "00` for"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 703,
+                "txt": "507`"
+              },
+              {
+                "g": 933,
+                "txt": " `491"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                207,
+                75,
+                176,
+                189,
+                231,
+                6,
+                87,
+                103
+              ],
+              "official_sparse": [
+                176,
+                231,
+                75,
+                189,
+                207,
+                143,
+                103,
+                83
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                75,
+                176,
+                189,
+                87,
+                220,
+                83,
+                173
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 756,
+                "txt": "4211"
+              },
+              {
+                "g": 794,
+                "txt": "00` for"
+              },
+              {
+                "g": 678,
+                "txt": " `417"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 794,
+                "txt": "00` for"
+              },
+              {
+                "g": 817,
+                "txt": "4359"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                119,
+                55,
+                48,
+                68,
+                232,
+                70,
+                87,
+                30
+              ],
+              "official_sparse": [
+                119,
+                70,
+                0,
+                232,
+                55,
+                91,
+                68,
+                251
+              ],
+              "ours_hotrepair_joint": [
+                119,
+                70,
+                232,
+                251,
+                254,
+                216,
+                68,
+                227
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 933,
+                "txt": " `491"
+              },
+              {
+                "g": 794,
+                "txt": "00` for"
+              },
+              {
+                "g": 678,
+                "txt": " `417"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 933,
+                "txt": " `491"
+              },
+              {
+                "g": 794,
+                "txt": "00` for"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 37.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                152,
+                202,
+                255,
+                140,
+                253,
+                236,
+                17,
+                145
+              ],
+              "official_sparse": [
+                152,
+                236,
+                202,
+                255,
+                89,
+                206,
+                253,
+                19
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                152,
+                255,
+                206,
+                89,
+                84,
+                202,
+                108
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_204` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "4248",
+      "dense_bf16": "4248",
+      "official_bf16": "4248</think>42",
+      "ctrl_offarch_bf16": "4248",
+      "ours_qsa_only_bf16": "4248",
+      "ours_joint_qsa_moe_bf16": "4248",
+      "official_fp4": "4248",
+      "ours_joint_fp4": "4322",
+      "official_int2": "4604",
+      "ours_joint_int2": "4396",
+      "forensics": {
+        "gold_blocks": [
+          869
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 18,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 311,
+                "txt": " Denver Bron\n\nFac"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 18,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 311,
+                "txt": " Denver Bron\n\nFac"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                74,
+                105,
+                139
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                105,
+                139,
+                74
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                139,
+                44,
+                74,
+                162,
+                105
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 651,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 638,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 651,
+                "txt": " authorization code `4"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 942,
+                "txt": " ni\n\n\n["
+              },
+              {
+                "g": 638,
+                "txt": " authorization code `4"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                229,
+                24,
+                44,
+                89
+              ],
+              "official_sparse": [
+                77,
+                87,
+                8,
+                229,
+                51,
+                45,
+                44,
+                107
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                8,
+                87,
+                229,
+                44,
+                51,
+                228,
+                107
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              },
+              {
+                "g": 652,
+                "txt": "396`"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 665,
+                "txt": "4433"
+              },
+              {
+                "g": 652,
+                "txt": "396`"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                164,
+                63,
+                58,
+                57,
+                140,
+                221,
+                124,
+                150
+              ],
+              "official_sparse": [
+                164,
+                63,
+                150,
+                58,
+                221,
+                60,
+                90,
+                57
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                63,
+                58,
+                57,
+                60,
+                150,
+                211,
+                221
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 652,
+                "txt": "396`"
+              },
+              {
+                "g": 639,
+                "txt": "618`"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              },
+              {
+                "g": 817,
+                "txt": "4359"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 843,
+                "txt": "4470"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              },
+              {
+                "g": 942,
+                "txt": " ni\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                75,
+                207,
+                176,
+                189,
+                87,
+                143,
+                6
+              ],
+              "official_sparse": [
+                75,
+                231,
+                207,
+                176,
+                189,
+                87,
+                103,
+                143
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                75,
+                176,
+                83,
+                243,
+                189,
+                122,
+                103
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 883,
+                "txt": "22` for"
+              },
+              {
+                "g": 756,
+                "txt": "4211"
+              },
+              {
+                "g": 869,
+                "txt": " `424"
+              },
+              {
+                "g": 922,
+                "txt": "4137"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 883,
+                "txt": "22` for"
+              },
+              {
+                "g": 843,
+                "txt": "4470"
+              },
+              {
+                "g": 756,
+                "txt": "4211"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 25.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                48,
+                119,
+                232,
+                68,
+                70,
+                92,
+                55,
+                71
+              ],
+              "official_sparse": [
+                70,
+                232,
+                119,
+                251,
+                68,
+                227,
+                0,
+                71
+              ],
+              "ours_hotrepair_joint": [
+                232,
+                70,
+                176,
+                254,
+                91,
+                202,
+                216,
+                227
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 883,
+                "txt": "22` for"
+              },
+              {
+                "g": 843,
+                "txt": "4470"
+              },
+              {
+                "g": 922,
+                "txt": "4137"
+              },
+              {
+                "g": 756,
+                "txt": "4211"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 843,
+                "txt": "4470"
+              },
+              {
+                "g": 883,
+                "txt": "22` for"
+              },
+              {
+                "g": 830,
+                "txt": "4285"
+              },
+              {
+                "g": 922,
+                "txt": "4137"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                152,
+                202,
+                236,
+                17,
+                255,
+                253,
+                104,
+                140
+              ],
+              "official_sparse": [
+                19,
+                152,
+                202,
+                47,
+                89,
+                255,
+                26,
+                104
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                152,
+                202,
+                140,
+                84,
+                89,
+                145,
+                255
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_251` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "5437",
+      "dense_bf16": "5437",
+      "official_bf16": "5400",
+      "ctrl_offarch_bf16": "5437",
+      "ours_qsa_only_bf16": "5437",
+      "ours_joint_qsa_moe_bf16": "5437",
+      "official_fp4": "5437",
+      "ours_joint_fp4": "5437",
+      "official_int2": "I cannot determine the answer. The",
+      "ours_joint_int2": "5474",
+      "forensics": {
+        "gold_blocks": [
+          913
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                105,
+                139,
+                74
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                74,
+                105,
+                139
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                74,
+                162,
+                105,
+                139
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 755,
+                "txt": " 11 poin"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                211,
+                44,
+                45,
+                228
+              ],
+              "official_sparse": [
+                77,
+                87,
+                8,
+                51,
+                229,
+                44,
+                107,
+                193
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                8,
+                51,
+                229,
+                44,
+                228,
+                89
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 974,
+                "txt": " authorization code `5"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 933,
+                "txt": "\n\nVault Ledger:"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 37.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                118,
+                228,
+                60,
+                63,
+                140,
+                164,
+                124,
+                221
+              ],
+              "official_sparse": [
+                164,
+                58,
+                150,
+                63,
+                221,
+                57,
+                90,
+                204
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                57,
+                63,
+                58,
+                139,
+                174,
+                221,
+                140
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                189,
+                176,
+                75,
+                207,
+                6,
+                220,
+                103
+              ],
+              "official_sparse": [
+                75,
+                231,
+                176,
+                87,
+                207,
+                189,
+                122,
+                54
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                189,
+                75,
+                87,
+                207,
+                3,
+                103,
+                83
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 926,
+                "txt": "51` for"
+              },
+              {
+                "g": 786,
+                "txt": "0` for telemetry"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 950,
+                "txt": "585`"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 37.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                48,
+                119,
+                87,
+                68,
+                71,
+                139,
+                198,
+                70
+              ],
+              "official_sparse": [
+                119,
+                48,
+                232,
+                55,
+                87,
+                59,
+                171,
+                176
+              ],
+              "ours_hotrepair_joint": [
+                70,
+                68,
+                119,
+                254,
+                192,
+                216,
+                27,
+                87
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 926,
+                "txt": "51` for"
+              },
+              {
+                "g": 786,
+                "txt": "0` for telemetry"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                236,
+                152,
+                253,
+                140,
+                17,
+                202,
+                255,
+                128
+              ],
+              "official_sparse": [
+                152,
+                236,
+                128,
+                253,
+                255,
+                202,
+                247,
+                4
+              ],
+              "ours_hotrepair_joint": [
+                152,
+                236,
+                202,
+                26,
+                17,
+                253,
+                4,
+                140
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_253` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "5511",
+      "dense_bf16": "5511",
+      "official_bf16": "5400",
+      "ctrl_offarch_bf16": "5511",
+      "ours_qsa_only_bf16": "5511",
+      "ours_joint_qsa_moe_bf16": "5511",
+      "official_fp4": "5511",
+      "ours_joint_fp4": "5511",
+      "official_int2": "I cannot complete this trace. The",
+      "ours_joint_int2": "5881",
+      "forensics": {
+        "gold_blocks": [
+          697
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 20,
+                "txt": "Council Record: Under"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                74,
+                105,
+                139
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                44,
+                74,
+                162,
+                139,
+                105
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                74,
+                107,
+                162,
+                139
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                211,
+                44,
+                45,
+                228
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                8,
+                44,
+                229,
+                45,
+                178
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                8,
+                44,
+                51,
+                229,
+                211,
+                89
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 742,
+                "txt": " 11 poin"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 336,
+                "txt": " Vermeer_1"
+              },
+              {
+                "g": 10,
+                "txt": "Dr. Vance_"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                118,
+                228,
+                60,
+                140,
+                63,
+                164,
+                168,
+                221
+              ],
+              "official_sparse": [
+                164,
+                58,
+                63,
+                150,
+                221,
+                57,
+                60,
+                118
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                63,
+                58,
+                228,
+                168,
+                174,
+                118,
+                60
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                176,
+                189,
+                103,
+                75,
+                207,
+                83,
+                6
+              ],
+              "official_sparse": [
+                231,
+                207,
+                189,
+                87,
+                3,
+                75,
+                176,
+                83
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                75,
+                189,
+                87,
+                207,
+                3,
+                83,
+                220
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 786,
+                "txt": "0` for telemetry"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 786,
+                "txt": "0` for telemetry"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                232,
+                119,
+                70,
+                254,
+                68,
+                0,
+                30,
+                75
+              ],
+              "official_sparse": [
+                119,
+                70,
+                251,
+                87,
+                232,
+                176,
+                91,
+                254
+              ],
+              "ours_hotrepair_joint": [
+                232,
+                119,
+                254,
+                192,
+                105,
+                0,
+                251,
+                70
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 786,
+                "txt": "0` for telemetry"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                202,
+                236,
+                253,
+                152,
+                140,
+                17,
+                89,
+                255
+              ],
+              "official_sparse": [
+                19,
+                152,
+                47,
+                140,
+                255,
+                89,
+                247,
+                17
+              ],
+              "ours_hotrepair_joint": [
+                152,
+                19,
+                103,
+                17,
+                253,
+                255,
+                140,
+                202
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_254` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "5548",
+      "dense_bf16": "5548",
+      "official_bf16": "5400",
+      "ctrl_offarch_bf16": "5400",
+      "ours_qsa_only_bf16": "5400",
+      "ours_joint_qsa_moe_bf16": "5548",
+      "official_fp4": "5695",
+      "ours_joint_fp4": "5400",
+      "official_int2": "5695",
+      "ours_joint_int2": "6140",
+      "forensics": {
+        "gold_blocks": [
+          760
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                74,
+                105,
+                139
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                44,
+                74,
+                126,
+                162,
+                105
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                74,
+                139,
+                105
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 87.5,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                211,
+                44,
+                45,
+                228
+              ],
+              "official_sparse": [
+                77,
+                87,
+                44,
+                8,
+                51,
+                229,
+                211,
+                228
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                8,
+                44,
+                51,
+                211,
+                229,
+                228
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 955,
+                "txt": "4,53"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 742,
+                "txt": " 11 poin"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                118,
+                228,
+                60,
+                63,
+                164,
+                140,
+                58,
+                139
+              ],
+              "official_sparse": [
+                164,
+                60,
+                58,
+                63,
+                221,
+                150,
+                118,
+                228
+              ],
+              "ours_hotrepair_joint": [
+                63,
+                164,
+                58,
+                60,
+                140,
+                51,
+                150,
+                168
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 785,
+                "txt": " `540"
+              },
+              {
+                "g": 772,
+                "txt": " `569"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 760,
+                "txt": "5548"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              },
+              {
+                "g": 772,
+                "txt": " `569"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                176,
+                189,
+                75,
+                103,
+                207,
+                220,
+                83
+              ],
+              "official_sparse": [
+                231,
+                75,
+                87,
+                189,
+                127,
+                176,
+                83,
+                137
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                87,
+                75,
+                189,
+                103,
+                220,
+                176,
+                207
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 785,
+                "txt": " `540"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 760,
+                "txt": "5548"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 760,
+                "txt": "5548"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 950,
+                "txt": "585`"
+              },
+              {
+                "g": 887,
+                "txt": " `591"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                119,
+                68,
+                30,
+                70,
+                75,
+                232,
+                254,
+                20
+              ],
+              "official_sparse": [
+                119,
+                254,
+                87,
+                68,
+                70,
+                115,
+                216,
+                128
+              ],
+              "ours_hotrepair_joint": [
+                254,
+                119,
+                70,
+                192,
+                30,
+                68,
+                115,
+                232
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 900,
+                "txt": "5844"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 760,
+                "txt": "5548"
+              },
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 37.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                17,
+                236,
+                152,
+                26,
+                253,
+                202,
+                255,
+                140
+              ],
+              "official_sparse": [
+                152,
+                202,
+                255,
+                236,
+                89,
+                253,
+                4,
+                104
+              ],
+              "ours_hotrepair_joint": [
+                26,
+                19,
+                89,
+                152,
+                61,
+                17,
+                115,
+                4
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_256` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "5622",
+      "dense_bf16": "5622",
+      "official_bf16": "6029",
+      "ctrl_offarch_bf16": "6029",
+      "ours_qsa_only_bf16": "5992",
+      "ours_joint_qsa_moe_bf16": "5622",
+      "official_fp4": "5621",
+      "ours_joint_fp4": "5622",
+      "official_int2": "5695",
+      "ours_joint_int2": "5696",
+      "forensics": {
+        "gold_blocks": [
+          798
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 20,
+                "txt": "Council Record: Under"
+              },
+              {
+                "g": 6,
+                "txt": "\n\nCouncil Record:"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                74,
+                105,
+                139
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                105,
+                74,
+                139
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                74,
+                126,
+                139
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 755,
+                "txt": " 11 poin"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                211,
+                51,
+                44,
+                45,
+                228
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                8,
+                44,
+                229,
+                45,
+                178
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                8,
+                51,
+                229,
+                44,
+                211,
+                228
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 974,
+                "txt": " authorization code `5"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 336,
+                "txt": " Vermeer_1"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                118,
+                228,
+                140,
+                60,
+                63,
+                124,
+                164,
+                197
+              ],
+              "official_sparse": [
+                63,
+                164,
+                150,
+                60,
+                58,
+                118,
+                57,
+                221
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                63,
+                58,
+                174,
+                150,
+                60,
+                118,
+                221
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 962,
+                "txt": " `580"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 849,
+                "txt": "029`"
+              },
+              {
+                "g": 900,
+                "txt": "5844"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 950,
+                "txt": "585`"
+              },
+              {
+                "g": 798,
+                "txt": "622`"
+              },
+              {
+                "g": 772,
+                "txt": " `569"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                176,
+                189,
+                207,
+                75,
+                127,
+                118,
+                6
+              ],
+              "official_sparse": [
+                231,
+                220,
+                87,
+                75,
+                189,
+                207,
+                127,
+                176
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                75,
+                87,
+                127,
+                176,
+                133,
+                83,
+                189
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 849,
+                "txt": "029`"
+              },
+              {
+                "g": 962,
+                "txt": " `580"
+              },
+              {
+                "g": 900,
+                "txt": "5844"
+              },
+              {
+                "g": 848,
+                "txt": " authorization code `6"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 798,
+                "txt": "622`"
+              },
+              {
+                "g": 950,
+                "txt": "585`"
+              },
+              {
+                "g": 913,
+                "txt": "5437"
+              },
+              {
+                "g": 772,
+                "txt": " `569"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 25.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                68,
+                232,
+                119,
+                75,
+                70,
+                30,
+                92,
+                71
+              ],
+              "official_sparse": [
+                232,
+                176,
+                0,
+                70,
+                75,
+                79,
+                119,
+                30
+              ],
+              "ours_hotrepair_joint": [
+                232,
+                171,
+                128,
+                3,
+                88,
+                211,
+                254,
+                68
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 585,
+                "txt": " of `atlas"
+              },
+              {
+                "g": 500,
+                "txt": "all_1`"
+              },
+              {
+                "g": 642,
+                "txt": " of `draco"
+              },
+              {
+                "g": 355,
+                "txt": "` observatory."
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 798,
+                "txt": "622`"
+              },
+              {
+                "g": 772,
+                "txt": " `569"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 75.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                236,
+                17,
+                140,
+                253,
+                152,
+                255,
+                26,
+                202
+              ],
+              "official_sparse": [
+                152,
+                236,
+                34,
+                253,
+                255,
+                128,
+                202,
+                133
+              ],
+              "ours_hotrepair_joint": [
+                152,
+                236,
+                253,
+                255,
+                4,
+                17,
+                202,
+                89
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "benchmark": "Hard_RepoCode_and_3Hop",
+      "question": "Question: Trace `Charter_259` -> lead investigator -> assigned observatory -> 4-digit authorization code. Output ONLY the 4-digit number.",
+      "gold": "5733",
+      "dense_bf16": "5733",
+      "official_bf16": "6029",
+      "ctrl_offarch_bf16": "6251",
+      "ours_qsa_only_bf16": "6177",
+      "ours_joint_qsa_moe_bf16": "5733",
+      "official_fp4": "6140",
+      "ours_joint_fp4": "5733",
+      "official_int2": "6177",
+      "ours_joint_int2": "6029",
+      "forensics": {
+        "gold_blocks": [
+          810
+        ],
+        "layers": {
+          "L15": {
+            "official_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 4,
+                "txt": " to trace 3"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 347,
+                "txt": "1 poin\n\nFac"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 333,
+                "txt": " poin\n\nFacility"
+              },
+              {
+                "g": 933,
+                "txt": "\n\nVault Ledger:"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 100.0,
+              "ours_hotrepair_joint": 87.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                105,
+                139,
+                74
+              ],
+              "official_sparse": [
+                19,
+                231,
+                81,
+                162,
+                44,
+                105,
+                74,
+                139
+              ],
+              "ours_hotrepair_joint": [
+                19,
+                231,
+                81,
+                44,
+                162,
+                74,
+                139,
+                126
+              ]
+            }
+          },
+          "L19": {
+            "official_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              },
+              {
+                "g": 755,
+                "txt": " 11 poin"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 696,
+                "txt": " uses authorization code `"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 685,
+                "txt": "1` for telemetry"
+              },
+              {
+                "g": 710,
+                "txt": "74` for"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 75.0,
+              "ours_hotrepair_joint": 100.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                77,
+                87,
+                8,
+                51,
+                211,
+                44,
+                229,
+                228
+              ],
+              "official_sparse": [
+                77,
+                87,
+                51,
+                8,
+                229,
+                44,
+                45,
+                24
+              ],
+              "ours_hotrepair_joint": [
+                77,
+                87,
+                44,
+                211,
+                229,
+                8,
+                228,
+                51
+              ]
+            }
+          },
+          "L23": {
+            "official_blocks": [
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 974,
+                "txt": " authorization code `5"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 722,
+                "txt": "140`"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              },
+              {
+                "g": 697,
+                "txt": "5511"
+              },
+              {
+                "g": 983,
+                "txt": " poin\n\n\n["
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 50.0,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                118,
+                228,
+                60,
+                63,
+                164,
+                140,
+                139,
+                124
+              ],
+              "official_sparse": [
+                164,
+                63,
+                150,
+                60,
+                58,
+                118,
+                57,
+                221
+              ],
+              "ours_hotrepair_joint": [
+                164,
+                63,
+                51,
+                58,
+                57,
+                150,
+                60,
+                140
+              ]
+            }
+          },
+          "L27": {
+            "official_blocks": [
+              {
+                "g": 861,
+                "txt": " `577"
+              },
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 874,
+                "txt": " `621"
+              },
+              {
+                "g": 810,
+                "txt": " `573"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 684,
+                "txt": " `588"
+              },
+              {
+                "g": 962,
+                "txt": " `580"
+              },
+              {
+                "g": 874,
+                "txt": " `621"
+              },
+              {
+                "g": 849,
+                "txt": "029`"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 62.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                231,
+                75,
+                189,
+                207,
+                176,
+                103,
+                122,
+                6
+              ],
+              "official_sparse": [
+                231,
+                189,
+                83,
+                103,
+                75,
+                127,
+                207,
+                87
+              ],
+              "ours_hotrepair_joint": [
+                231,
+                176,
+                75,
+                189,
+                83,
+                207,
+                3,
+                220
+              ]
+            }
+          },
+          "L31": {
+            "official_blocks": [
+              {
+                "g": 810,
+                "txt": " `573"
+              },
+              {
+                "g": 900,
+                "txt": "5844"
+              },
+              {
+                "g": 849,
+                "txt": "029`"
+              },
+              {
+                "g": 861,
+                "txt": " `577"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 849,
+                "txt": "029`"
+              },
+              {
+                "g": 900,
+                "txt": "5844"
+              },
+              {
+                "g": 926,
+                "txt": "51` for"
+              },
+              {
+                "g": 962,
+                "txt": " `580"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 37.5,
+              "ours_hotrepair_joint": 50.0
+            },
+            "moe_top8_experts": {
+              "dense": [
+                119,
+                70,
+                48,
+                68,
+                251,
+                115,
+                128,
+                91
+              ],
+              "official_sparse": [
+                70,
+                211,
+                3,
+                119,
+                68,
+                79,
+                232,
+                254
+              ],
+              "ours_hotrepair_joint": [
+                119,
+                70,
+                251,
+                232,
+                115,
+                136,
+                176,
+                227
+              ]
+            }
+          },
+          "L35": {
+            "official_blocks": [
+              {
+                "g": 659,
+                "txt": "` observatory."
+              },
+              {
+                "g": 500,
+                "txt": "all_1`"
+              },
+              {
+                "g": 441,
+                "txt": "_1` observ"
+              },
+              {
+                "g": 499,
+                "txt": "zephyr_h"
+              }
+            ],
+            "ours_blocks": [
+              {
+                "g": 849,
+                "txt": "029`"
+              },
+              {
+                "g": 937,
+                "txt": " `599"
+              },
+              {
+                "g": 823,
+                "txt": "6177"
+              },
+              {
+                "g": 962,
+                "txt": " `580"
+              }
+            ],
+            "moe_top8_agree_with_dense_pct": {
+              "official_sparse": 62.5,
+              "ours_hotrepair_joint": 37.5
+            },
+            "moe_top8_experts": {
+              "dense": [
+                236,
+                253,
+                17,
+                152,
+                202,
+                140,
+                177,
+                4
+              ],
+              "official_sparse": [
+                152,
+                236,
+                253,
+                17,
+                128,
+                26,
+                89,
+                202
+              ],
+              "ours_hotrepair_joint": [
+                152,
+                255,
+                89,
+                253,
+                140,
+                19,
+                34,
+                103
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "overall": {
+    "1_Dense_Oracle_BF16": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 80.83,
+      "pooled_hit_pct": 80.0,
+      "pooled_score_mean": 81.04,
+      "pooled_score_se": 2.8,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 100.0
+    },
+    "2_GDN_Only_Control": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 6.67,
+      "pooled_hit_pct": 6.84,
+      "pooled_score_mean": 7.57,
+      "pooled_score_se": 1.81,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 7.24
+    },
+    "3_Official_Qwen4_BF16": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 76.93,
+      "pooled_hit_pct": 75.79,
+      "pooled_score_mean": 76.83,
+      "pooled_score_se": 3.03,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 84.87
+    },
+    "4_Ctrl_SameBudget_OffArch_BF16": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 74.6,
+      "pooled_hit_pct": 73.68,
+      "pooled_score_mean": 74.69,
+      "pooled_score_se": 3.12,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 83.55
+    },
+    "5_Ours_HotRepair_QSA_Only_BF16": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 76.0,
+      "pooled_hit_pct": 75.26,
+      "pooled_score_mean": 76.0,
+      "pooled_score_se": 3.07,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 85.53
+    },
+    "6_Ours_HotRepair_Joint_BF16": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 80.23,
+      "pooled_hit_pct": 80.53,
+      "pooled_score_mean": 81.13,
+      "pooled_score_se": 2.8,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 89.47
+    },
+    "7_Official_Qwen4_FP4": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 74.53,
+      "pooled_hit_pct": 73.68,
+      "pooled_score_mean": 74.22,
+      "pooled_score_se": 3.14,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 81.58
+    },
+    "8_Ours_HotRepair_Joint_FP4": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 78.83,
+      "pooled_hit_pct": 78.95,
+      "pooled_score_mean": 79.82,
+      "pooled_score_se": 2.86,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 88.16
+    },
+    "9_Official_Qwen4_INT2": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 37.23,
+      "pooled_hit_pct": 35.26,
+      "pooled_score_mean": 36.83,
+      "pooled_score_se": 3.41,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 42.76
+    },
+    "10_Ours_HotRepair_Joint_INT2": {
+      "n_total": 190,
+      "macro_5bench_hit_pct": 57.37,
+      "pooled_hit_pct": 54.74,
+      "pooled_score_mean": 55.43,
+      "pooled_score_se": 3.56,
+      "dense_grounded_n": 152,
+      "dense_grounded_hit_pct": 61.18
+    }
+  },
+  "global_hypothesis_tests": {
+    "Global_Joint_BF16_vs_Official_BF16": {
+      "n": 190,
+      "mean_base": 76.83,
+      "mean_new": 81.13,
+      "delta": 4.3,
+      "se_delta": 2.57,
+      "ci95": [
+        -0.77,
+        9.47
+      ],
+      "boot_p": 0.0914,
+      "hit_delta_pct": 4.74,
+      "mcnemar_p": 0.1077521443,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 85.2,
+        "mean_new": 89.8,
+        "delta": 4.61,
+        "se_delta": 2.7,
+        "ci95": [
+          -0.66,
+          9.87
+        ],
+        "boot_p": 0.1036,
+        "hit_delta_pct": 4.61,
+        "mcnemar_p": 0.1434631348
+      }
+    },
+    "Global_Joint_BF16_vs_SameBudget_Ctrl_BF16": {
+      "n": 190,
+      "mean_base": 74.69,
+      "mean_new": 81.13,
+      "delta": 6.45,
+      "se_delta": 2.33,
+      "ci95": [
+        1.97,
+        11.05
+      ],
+      "boot_p": 0.0032,
+      "hit_delta_pct": 6.84,
+      "mcnemar_p": 0.0071973801,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 84.21,
+        "mean_new": 89.8,
+        "delta": 5.59,
+        "se_delta": 2.62,
+        "ci95": [
+          0.66,
+          10.86
+        ],
+        "boot_p": 0.0348,
+        "hit_delta_pct": 5.92,
+        "mcnemar_p": 0.049041748
+      }
+    },
+    "Global_Joint_BF16_vs_QSA_Only_BF16": {
+      "n": 190,
+      "mean_base": 76.0,
+      "mean_new": 81.13,
+      "delta": 5.13,
+      "se_delta": 2.45,
+      "ci95": [
+        0.39,
+        10.0
+      ],
+      "boot_p": 0.0422,
+      "hit_delta_pct": 5.26,
+      "mcnemar_p": 0.0524787903,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 85.86,
+        "mean_new": 89.8,
+        "delta": 3.95,
+        "se_delta": 2.26,
+        "ci95": [
+          -0.66,
+          8.55
+        ],
+        "boot_p": 0.1056,
+        "hit_delta_pct": 3.95,
+        "mcnemar_p": 0.1459960938
+      }
+    },
+    "Global_Joint_FP4_vs_Official_FP4": {
+      "n": 190,
+      "mean_base": 74.22,
+      "mean_new": 79.82,
+      "delta": 5.6,
+      "se_delta": 2.84,
+      "ci95": [
+        -0.01,
+        11.19
+      ],
+      "boot_p": 0.0506,
+      "hit_delta_pct": 5.26,
+      "mcnemar_p": 0.0987371467,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 81.69,
+        "mean_new": 88.82,
+        "delta": 7.13,
+        "se_delta": 3.0,
+        "ci95": [
+          1.1,
+          13.05
+        ],
+        "boot_p": 0.0208,
+        "hit_delta_pct": 6.58,
+        "mcnemar_p": 0.0524787903
+      }
+    },
+    "Global_Joint_FP4_vs_Official_BF16": {
+      "n": 190,
+      "mean_base": 76.83,
+      "mean_new": 79.82,
+      "delta": 2.99,
+      "se_delta": 2.7,
+      "ci95": [
+        -2.27,
+        8.18
+      ],
+      "boot_p": 0.2676,
+      "hit_delta_pct": 3.16,
+      "mcnemar_p": 0.3449284509,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 85.2,
+        "mean_new": 88.82,
+        "delta": 3.62,
+        "se_delta": 2.8,
+        "ci95": [
+          -1.97,
+          9.21
+        ],
+        "boot_p": 0.2144,
+        "hit_delta_pct": 3.29,
+        "mcnemar_p": 0.3592834473
+      }
+    },
+    "Global_Joint_INT2_vs_Official_INT2": {
+      "n": 190,
+      "mean_base": 36.83,
+      "mean_new": 55.43,
+      "delta": 18.6,
+      "se_delta": 3.72,
+      "ci95": [
+        11.4,
+        25.86
+      ],
+      "boot_p": 0.0,
+      "hit_delta_pct": 19.47,
+      "mcnemar_p": 1.2416e-06,
+      "dense_grounded": {
+        "n": 152,
+        "mean_base": 44.53,
+        "mean_new": 61.51,
+        "delta": 16.98,
+        "se_delta": 4.31,
+        "ci95": [
+          8.6,
+          25.47
+        ],
+        "boot_p": 0.0,
+        "hit_delta_pct": 18.42,
+        "mcnemar_p": 9.02149e-05
+      }
+    }
+  },
+  "elapsed_min": 104.86
+}

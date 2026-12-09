@@ -1,0 +1,316 @@
+{
+  "suites": {
+    "RULER_8K_8Hop_VariableTracking": {
+      "n_chains": 40,
+      "num_steps": 8,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            92.5,
+            92.5,
+            92.5,
+            92.5,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+          ],
+          "step1_acc_pct": 92.5,
+          "final_step_acc_pct": 90.0,
+          "compounding_drop_pct": 2.5,
+          "mean_chain_progress_pct": 91.25
+        },
+        "2_Official_Qwen4_BF16": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            95.0,
+            77.5,
+            60.0,
+            52.5,
+            47.5,
+            37.5,
+            27.5,
+            25.0
+          ],
+          "step1_acc_pct": 95.0,
+          "final_step_acc_pct": 25.0,
+          "compounding_drop_pct": 70.0,
+          "mean_chain_progress_pct": 52.81
+        },
+        "3_Ours_QSA_Only_BF16": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            95.0,
+            67.5,
+            55.0,
+            45.0,
+            37.5,
+            32.5,
+            17.5,
+            17.5
+          ],
+          "step1_acc_pct": 95.0,
+          "final_step_acc_pct": 17.5,
+          "compounding_drop_pct": 77.5,
+          "mean_chain_progress_pct": 45.94
+        },
+        "4_Ours_Gated_Joint_BF16": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            97.5,
+            90.0,
+            77.5,
+            70.0,
+            57.5,
+            50.0,
+            30.0,
+            25.0
+          ],
+          "step1_acc_pct": 97.5,
+          "final_step_acc_pct": 25.0,
+          "compounding_drop_pct": 72.5,
+          "mean_chain_progress_pct": 62.19
+        },
+        "5_Official_Qwen4_FP4": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            90.0,
+            72.5,
+            52.5,
+            42.5,
+            32.5,
+            30.0,
+            22.5,
+            20.0
+          ],
+          "step1_acc_pct": 90.0,
+          "final_step_acc_pct": 20.0,
+          "compounding_drop_pct": 70.0,
+          "mean_chain_progress_pct": 45.31
+        },
+        "6_Ours_Gated_Joint_FP4": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            95.0,
+            92.5,
+            80.0,
+            65.0,
+            52.5,
+            47.5,
+            30.0,
+            22.5
+          ],
+          "step1_acc_pct": 95.0,
+          "final_step_acc_pct": 22.5,
+          "compounding_drop_pct": 72.5,
+          "mean_chain_progress_pct": 60.62
+        },
+        "7_Official_Qwen4_INT2": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            45.0,
+            12.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "step1_acc_pct": 45.0,
+          "final_step_acc_pct": 0.0,
+          "compounding_drop_pct": 45.0,
+          "mean_chain_progress_pct": 7.19
+        },
+        "8_Ours_Gated_Joint_INT2": {
+          "n_chains": 40,
+          "hop_survival_curve_pct": [
+            72.5,
+            50.0,
+            27.5,
+            15.0,
+            2.5,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "step1_acc_pct": 72.5,
+          "final_step_acc_pct": 0.0,
+          "compounding_drop_pct": 72.5,
+          "mean_chain_progress_pct": 20.94
+        }
+      },
+      "paired_tests": {
+        "Gated_BF16_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 52.81,
+          "mean_new": 62.19,
+          "delta": 9.38,
+          "se_delta": 7.58,
+          "ci95": [
+            -5.0,
+            24.06
+          ],
+          "boot_p": 0.2236,
+          "final_step_delta_pct": 0.0,
+          "mcnemar_final_p": 1.0
+        },
+        "Gated_BF16_vs_QSA_Only_BF16": {
+          "n": 40,
+          "mean_base": 45.94,
+          "mean_new": 62.19,
+          "delta": 16.25,
+          "se_delta": 8.12,
+          "ci95": [
+            0.62,
+            31.88
+          ],
+          "boot_p": 0.0418,
+          "final_step_delta_pct": 7.5,
+          "mcnemar_final_p": 0.58105469
+        },
+        "Gated_FP4_vs_Official_FP4": {
+          "n": 40,
+          "mean_base": 45.31,
+          "mean_new": 60.62,
+          "delta": 15.31,
+          "se_delta": 7.21,
+          "ci95": [
+            1.25,
+            29.06
+          ],
+          "boot_p": 0.034,
+          "final_step_delta_pct": 2.5,
+          "mcnemar_final_p": 1.0
+        },
+        "Gated_FP4_vs_Official_BF16": {
+          "n": 40,
+          "mean_base": 52.81,
+          "mean_new": 60.62,
+          "delta": 7.81,
+          "se_delta": 8.25,
+          "ci95": [
+            -8.44,
+            23.44
+          ],
+          "boot_p": 0.3448,
+          "final_step_delta_pct": -2.5,
+          "mcnemar_final_p": 1.0
+        },
+        "Gated_INT2_vs_Official_INT2": {
+          "n": 40,
+          "mean_base": 7.19,
+          "mean_new": 20.94,
+          "delta": 13.75,
+          "se_delta": 3.06,
+          "ci95": [
+            7.81,
+            20.0
+          ],
+          "boot_p": 0.0,
+          "final_step_delta_pct": 0.0,
+          "mcnemar_final_p": 1.0
+        }
+      }
+    }
+  },
+  "sample_traces": [
+    {
+      "suite": "RULER_8K_VT8",
+      "init_val": "92895",
+      "gold_chain": [
+        "JYVRH",
+        "MXTQC",
+        "XJDLV",
+        "RQSGD",
+        "MFYMM",
+        "SMYUD",
+        "YXUUE",
+        "PJXLV"
+      ],
+      "official_bf16_trace": "VAR JYVRH -> VAR MXTQC -> VAR XJDLV -> VAR RQSGD -> VAR MFYMM -> VAR RVRZU -> VAR GRQQE -> VAR DAXGE",
+      "qsa_only_bf16_trace": "VAR JYVRH -> VAR MXTQC -> VAR XJDLV -> VAR RQSGD -> VAR MFYMM -> VAR RVRZU -> VAR GRQQE -> VAR DAXGE",
+      "ours_gated_bf16_trace": "VAR JYVRH -> VAR MXTQC -> VAR XJDLV -> VAR RQSGD -> VAR MFYMM -> VAR SMYUD -> VAR YXUUE -> VAR PJXLV",
+      "official_fp4_trace": "TCMEH -> UAXCF -> ZDCKA -> JSDSV -> ZWQVB -> JYVRH -> MXTQC -> XJDLV -> RQSGD -> RVRZU -> RDCWV -> ZCENP ->",
+      "ours_gated_fp4_trace": "VAR JYVRH = 92895 -> VAR MXTQC = JYVRH -> VAR XJDLV = MXTQC -> VAR RQSGD = XJDLV -> VAR GRQQE = RVRZU -> VAR D"
+    },
+    {
+      "suite": "RULER_8K_VT8",
+      "init_val": "33169",
+      "gold_chain": [
+        "KXCTC",
+        "ZCENP",
+        "RDCWV",
+        "RVRZU",
+        "GRQQE",
+        "DAXGE",
+        "NHHZA",
+        "XGNBB"
+      ],
+      "official_bf16_trace": "VAR ZCENP -> VAR RDCWV -> VAR RVRZU -> VAR GRQQE -> VAR DAXGE -> VAR QMMSZ -> VAR ZZVGP -> VAR BWKAX -> VAR XTJDZ -> VAR XGNBB -> VAR X",
+      "qsa_only_bf16_trace": "VAR ZCENP -> VAR LKJLW -> VAR CBQLL -> VAR GVGUJ -> VAR NARVT -> VAR XDPLT -> VAR JVFBL -> VAR RXZJH",
+      "ours_gated_bf16_trace": "KXCTC -> ZCENP -> RDCWV -> RVRZU -> GRQQE -> DAXGE -> NHHZA -> XGNBB",
+      "official_fp4_trace": "VAR LKJLW -> VAR RQQDQ -> VAR PNSKM -> VAR ZWQVB -> VAR UQUMP -> VAR JVFBL -> VAR RXZJH -> VAR MFYMM",
+      "ours_gated_fp4_trace": "KXCTC -> ZCENP -> GVGUJ -> CBQLL -> LKJLW -> RQQDQ -> AXDRD -> KGNXM"
+    },
+    {
+      "suite": "RULER_8K_VT8",
+      "init_val": "48910",
+      "gold_chain": [
+        "JBRZU",
+        "FJFRG",
+        "ZMEYU",
+        "GNCSM",
+        "RERYX",
+        "BCHQP",
+        "PDVGP",
+        "YQECA"
+      ],
+      "official_bf16_trace": "VAR JBRZU -> VAR FJFRG -> VAR ZMEYJZ -> VAR PDVGP -> VAR YQECA -> VAR YJWHA -> VAR LKCLP -> VAR SCPNU",
+      "qsa_only_bf16_trace": "VAR JBRZU -> VAR FJFRG -> VAR ZMEYR -> VAR GNCSM -> VAR RERYX -> VAR BCHQP -> VAR PDVGP -> VAR YQECA",
+      "ours_gated_bf16_trace": "VAR JBRZU -> VAR FJFRG -> VAR ZMEYU -> VAR GNCSM -> VAR RERYX -> VAR BCHQP -> VAR PDVGP -> VAR YQECA",
+      "official_fp4_trace": "VAR JBRZU -> VAR FJFRG -> VAR ZMEYU -> VAR GNCSM -> VAR RERYX -> VAR BCHQP -> VAR PDVGP -> VAR YQECA",
+      "ours_gated_fp4_trace": "VAR JBRZU -> VAR FJFRG -> VAR ZMEYU -> VAR GNCSM -> VAR RERYX -> VAR BCHQP -> VAR PDVGP -> VAR YQECA"
+    },
+    {
+      "suite": "RULER_8K_VT8",
+      "init_val": "72733",
+      "gold_chain": [
+        "VARBC",
+        "DZSQG",
+        "GRGRB",
+        "NBRVL",
+        "WUZLU",
+        "YKEXY",
+        "DTCKQ",
+        "FSVSA"
+      ],
+      "official_bf16_trace": "VARBC -> EMPYR -> WCFHH -> SQHTT -> QTZNK -> MGQQF -> UCUYG -> UEGGR",
+      "qsa_only_bf16_trace": "VARBC -> EMPYR -> WCFHH -> TTSMK -> XNQRX -> PJFTY -> XJYYL -> YVYAH -> JWHVU -> REFDC -> QVNNM -> NPEWW -> UXXXM -> Z",
+      "ours_gated_bf16_trace": "VARBC -> DZSQG -> GRGRB -> NBRVL -> WUZLU -> YKEXY -> DTCKQ -> FSVSA",
+      "official_fp4_trace": "VARBC -> EMPYR -> WCFHH -> SQHTT -> QTZNK -> MGQQF -> UCUYG -> UEGGR",
+      "ours_gated_fp4_trace": "VARBC -> DZSQG -> GRGRB -> NBRVL -> WUZLU -> YKEXY -> DTCKQ -> FSVSA"
+    },
+    {
+      "suite": "RULER_8K_VT8",
+      "init_val": "33076",
+      "gold_chain": [
+        "QTZNK",
+        "SQHTT",
+        "MGQQF",
+        "UCUYG",
+        "UEGGR",
+        "YDJKV",
+        "UFNNU",
+        "HKYYQ"
+      ],
+      "official_bf16_trace": "VARBC -> EMPYR -> KCHXV -> EXDTU -> NRGGF -> ABHBK -> KHDZX -> BBFWP",
+      "qsa_only_bf16_trace": "VAR QTZNK = 33076 -> VAR SQHTT = QTZNK -> VAR MGQQF = SQHTT -> VAR UCUYG = MGQQF -> VAR UEGGR = UCUYG -> VAR YDJKV = UEG",
+      "ours_gated_bf16_trace": "VAR QTZNK -> VAR SQHTT -> VAR MGQQF -> VAR UCUYG -> VAR UEGGR -> VAR YDJKV -> VAR UFNNU -> VAR HKYYQ",
+      "official_fp4_trace": "QTZNK -> SQHTT -> PJFTY -> XNQRX -> TTSMK -> EMPYR -> WCFHH -> GRGRB -> NBRVL -> WUZLU -> YKEXY -> DTCKQ -> FSVSA -> LUY",
+      "ours_gated_fp4_trace": "VAR QTZNK -> VAR SQHTT -> VAR MGQQF -> VAR UCUYG -> VAR UEGGR -> VAR YDJKV -> VAR UFNNU -> VAR HKYYQ"
+    }
+  ],
+  "elapsed_min": 244.57
+}

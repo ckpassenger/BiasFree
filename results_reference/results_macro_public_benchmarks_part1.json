@@ -1,0 +1,643 @@
+{
+  "benchmarks": {
+    "Native_SWDE_WebExtraction": {
+      "n_total": 30,
+      "n_dense_grounded": 30,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "2_Official_Qwen4_BF16": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "3_Ours_QSA_Only_BF16": {
+          "n": 30,
+          "f1_or_score": 96.67,
+          "se": 3.33,
+          "em_pct": 96.67,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 96.67
+        },
+        "4_Ours_Ungated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "5_Ours_Gated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "6_Official_Qwen4_FP4": {
+          "n": 30,
+          "f1_or_score": 96.67,
+          "se": 3.33,
+          "em_pct": 96.67,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 96.67
+        },
+        "7_Ours_Gated_Joint_FP4": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "8_Official_Qwen4_INT2": {
+          "n": 30,
+          "f1_or_score": 93.33,
+          "se": 4.63,
+          "em_pct": 93.33,
+          "hit_pct": 93.33,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 93.33
+        },
+        "9_Ours_Gated_Joint_INT2": {
+          "n": 30,
+          "f1_or_score": 100.0,
+          "se": 0.0,
+          "em_pct": 100.0,
+          "hit_pct": 100.0,
+          "dense_grounded_n": 30,
+          "dense_grounded_hit_pct": 100.0
+        }
+      },
+      "paired_tests": {
+        "Gated_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 100.0,
+          "mean_new": 100.0,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 0.0,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_Ungated_BF16": {
+          "n": 30,
+          "mean_base": 100.0,
+          "mean_new": 100.0,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 0.0,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 96.67,
+          "mean_new": 100.0,
+          "delta": 3.33,
+          "se_delta": 3.33,
+          "ci95": [
+            0.0,
+            10.0
+          ],
+          "boot_p": 0.7228,
+          "em_delta_pct": 3.33,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 96.67,
+          "mean_new": 100.0,
+          "delta": 3.33,
+          "se_delta": 3.33,
+          "ci95": [
+            0.0,
+            10.0
+          ],
+          "boot_p": 0.7228,
+          "em_delta_pct": 3.33,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 93.33,
+          "mean_new": 100.0,
+          "delta": 6.67,
+          "se_delta": 4.63,
+          "ci95": [
+            0.0,
+            16.67
+          ],
+          "boot_p": 0.2552,
+          "em_delta_pct": 6.67,
+          "em_mcnemar_p": 0.5,
+          "hit_delta_pct": 6.67,
+          "mcnemar_p": 0.5
+        }
+      }
+    },
+    "Native_FDA_510k_Extraction": {
+      "n_total": 30,
+      "n_dense_grounded": 29,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "2_Official_Qwen4_BF16": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "3_Ours_QSA_Only_BF16": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "4_Ours_Ungated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 66.67,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "5_Ours_Gated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "6_Official_Qwen4_FP4": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 66.67,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "7_Ours_Gated_Joint_FP4": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "8_Official_Qwen4_INT2": {
+          "n": 30,
+          "f1_or_score": 78.86,
+          "se": 6.11,
+          "em_pct": 50.0,
+          "hit_pct": 70.0,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 72.41
+        },
+        "9_Ours_Gated_Joint_INT2": {
+          "n": 30,
+          "f1_or_score": 97.76,
+          "se": 1.59,
+          "em_pct": 70.0,
+          "hit_pct": 96.67,
+          "dense_grounded_n": 29,
+          "dense_grounded_hit_pct": 100.0
+        }
+      },
+      "paired_tests": {
+        "Gated_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 97.76,
+          "mean_new": 97.76,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 0.0,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_Ungated_BF16": {
+          "n": 30,
+          "mean_base": 97.76,
+          "mean_new": 97.76,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 3.33,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 97.76,
+          "mean_new": 97.76,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 0.0,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 97.76,
+          "mean_new": 97.76,
+          "delta": 0.0,
+          "se_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "boot_p": 1.0,
+          "em_delta_pct": 3.33,
+          "em_mcnemar_p": 1.0,
+          "hit_delta_pct": 0.0,
+          "mcnemar_p": 1.0
+        },
+        "Gated_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 78.86,
+          "mean_new": 97.76,
+          "delta": 18.9,
+          "se_delta": 6.11,
+          "ci95": [
+            7.98,
+            31.48
+          ],
+          "boot_p": 0.0,
+          "em_delta_pct": 20.0,
+          "em_mcnemar_p": 0.03125,
+          "hit_delta_pct": 26.67,
+          "mcnemar_p": 0.0078125
+        }
+      }
+    },
+    "Native_HotpotQA_10Para_Hard": {
+      "n_total": 30,
+      "n_dense_grounded": 24,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "f1_or_score": 77.71,
+          "se": 6.2,
+          "hit_pct": 80.0,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "2_Official_Qwen4_BF16": {
+          "n": 30,
+          "f1_or_score": 83.8,
+          "se": 5.59,
+          "hit_pct": 86.67,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "3_Ours_QSA_Only_BF16": {
+          "n": 30,
+          "f1_or_score": 81.65,
+          "se": 6.09,
+          "hit_pct": 83.33,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "4_Ours_Ungated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 80.73,
+          "se": 6.08,
+          "hit_pct": 83.33,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "5_Ours_Gated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 78.42,
+          "se": 6.65,
+          "hit_pct": 80.0,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 95.83
+        },
+        "6_Official_Qwen4_FP4": {
+          "n": 30,
+          "f1_or_score": 83.52,
+          "se": 5.61,
+          "hit_pct": 86.67,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "7_Ours_Gated_Joint_FP4": {
+          "n": 30,
+          "f1_or_score": 83.83,
+          "se": 5.35,
+          "hit_pct": 90.0,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "8_Official_Qwen4_INT2": {
+          "n": 30,
+          "f1_or_score": 70.16,
+          "se": 8.02,
+          "hit_pct": 70.0,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 79.17
+        },
+        "9_Ours_Gated_Joint_INT2": {
+          "n": 30,
+          "f1_or_score": 71.96,
+          "se": 7.02,
+          "hit_pct": 76.67,
+          "dense_grounded_n": 24,
+          "dense_grounded_hit_pct": 87.5
+        }
+      },
+      "paired_tests": {
+        "Gated_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 83.8,
+          "mean_new": 78.42,
+          "delta": -5.38,
+          "se_delta": 3.86,
+          "ci95": [
+            -14.09,
+            0.71
+          ],
+          "boot_p": 0.1122,
+          "hit_delta_pct": -6.67,
+          "mcnemar_p": 0.5
+        },
+        "Gated_BF16_vs_Ungated_BF16": {
+          "n": 30,
+          "mean_base": 80.73,
+          "mean_new": 78.42,
+          "delta": -2.31,
+          "se_delta": 3.57,
+          "ci95": [
+            -10.48,
+            3.0
+          ],
+          "boot_p": 0.6256,
+          "hit_delta_pct": -3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 81.65,
+          "mean_new": 78.42,
+          "delta": -3.23,
+          "se_delta": 3.7,
+          "ci95": [
+            -11.59,
+            2.36
+          ],
+          "boot_p": 0.4032,
+          "hit_delta_pct": -3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 83.52,
+          "mean_new": 83.83,
+          "delta": 0.3,
+          "se_delta": 3.76,
+          "ci95": [
+            -6.59,
+            7.85
+          ],
+          "boot_p": 0.9684,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 70.16,
+          "mean_new": 71.96,
+          "delta": 1.8,
+          "se_delta": 6.04,
+          "ci95": [
+            -9.08,
+            13.83
+          ],
+          "boot_p": 0.796,
+          "hit_delta_pct": 6.67,
+          "mcnemar_p": 0.625
+        }
+      }
+    },
+    "Native_MuSiQue_20Para_MultiHop": {
+      "n_total": 30,
+      "n_dense_grounded": 21,
+      "arms": {
+        "1_Dense_Oracle_BF16": {
+          "n": 30,
+          "f1_or_score": 62.65,
+          "se": 7.09,
+          "hit_pct": 70.0,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 100.0
+        },
+        "2_Official_Qwen4_BF16": {
+          "n": 30,
+          "f1_or_score": 54.43,
+          "se": 7.27,
+          "hit_pct": 63.33,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 85.71
+        },
+        "3_Ours_QSA_Only_BF16": {
+          "n": 30,
+          "f1_or_score": 58.64,
+          "se": 7.4,
+          "hit_pct": 63.33,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 90.48
+        },
+        "4_Ours_Ungated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 56.06,
+          "se": 7.63,
+          "hit_pct": 63.33,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 80.95
+        },
+        "5_Ours_Gated_Joint_BF16": {
+          "n": 30,
+          "f1_or_score": 56.73,
+          "se": 7.58,
+          "hit_pct": 66.67,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 85.71
+        },
+        "6_Official_Qwen4_FP4": {
+          "n": 30,
+          "f1_or_score": 46.56,
+          "se": 7.13,
+          "hit_pct": 53.33,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 66.67
+        },
+        "7_Ours_Gated_Joint_FP4": {
+          "n": 30,
+          "f1_or_score": 66.01,
+          "se": 6.39,
+          "hit_pct": 76.67,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 90.48
+        },
+        "8_Official_Qwen4_INT2": {
+          "n": 30,
+          "f1_or_score": 28.8,
+          "se": 7.11,
+          "hit_pct": 33.33,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 42.86
+        },
+        "9_Ours_Gated_Joint_INT2": {
+          "n": 30,
+          "f1_or_score": 59.59,
+          "se": 7.64,
+          "hit_pct": 66.67,
+          "dense_grounded_n": 21,
+          "dense_grounded_hit_pct": 80.95
+        }
+      },
+      "paired_tests": {
+        "Gated_BF16_vs_Official_BF16": {
+          "n": 30,
+          "mean_base": 54.43,
+          "mean_new": 56.73,
+          "delta": 2.3,
+          "se_delta": 7.38,
+          "ci95": [
+            -11.9,
+            16.38
+          ],
+          "boot_p": 0.732,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_Ungated_BF16": {
+          "n": 30,
+          "mean_base": 56.06,
+          "mean_new": 56.73,
+          "delta": 0.68,
+          "se_delta": 6.39,
+          "ci95": [
+            -11.44,
+            12.85
+          ],
+          "boot_p": 0.8894,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_BF16_vs_QSA_Only_BF16": {
+          "n": 30,
+          "mean_base": 58.64,
+          "mean_new": 56.73,
+          "delta": -1.9,
+          "se_delta": 6.07,
+          "ci95": [
+            -13.76,
+            9.32
+          ],
+          "boot_p": 0.764,
+          "hit_delta_pct": 3.33,
+          "mcnemar_p": 1.0
+        },
+        "Gated_FP4_vs_Official_FP4": {
+          "n": 30,
+          "mean_base": 46.56,
+          "mean_new": 66.01,
+          "delta": 19.44,
+          "se_delta": 6.8,
+          "ci95": [
+            6.65,
+            32.75
+          ],
+          "boot_p": 0.0014,
+          "hit_delta_pct": 23.33,
+          "mcnemar_p": 0.015625
+        },
+        "Gated_INT2_vs_Official_INT2": {
+          "n": 30,
+          "mean_base": 28.8,
+          "mean_new": 59.59,
+          "delta": 30.8,
+          "se_delta": 7.83,
+          "ci95": [
+            15.59,
+            45.95
+          ],
+          "boot_p": 0.0,
+          "hit_delta_pct": 33.33,
+          "mcnemar_p": 0.00195312
+        }
+      }
+    }
+  },
+  "elapsed_min": 66.07
+}

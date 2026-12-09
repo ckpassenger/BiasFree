@@ -1,0 +1,112 @@
+{
+  "mmlu_pro_14domains_n60": {
+    "1_Dense_Oracle_BF16": {
+      "acc_pct": 68.33,
+      "se": 6.06
+    },
+    "2_Official_Qwen4_BF16": {
+      "acc_pct": 56.67,
+      "se": 6.45
+    },
+    "3_Ctrl_OffArch_BF16": {
+      "acc_pct": 60.0,
+      "se": 6.38
+    },
+    "4_Ours_HotRepair_QSA_Only_BF16": {
+      "acc_pct": 60.0,
+      "se": 6.38
+    },
+    "5_Ours_HotRepair_Joint_BF16": {
+      "acc_pct": 66.67,
+      "se": 6.14
+    },
+    "6_Official_Qwen4_FP4": {
+      "acc_pct": 63.33,
+      "se": 6.27
+    },
+    "7_Ours_HotRepair_Joint_FP4": {
+      "acc_pct": 66.67,
+      "se": 6.14
+    },
+    "8_Official_Qwen4_INT2": {
+      "acc_pct": 68.33,
+      "se": 6.06
+    },
+    "9_Ours_HotRepair_Joint_INT2": {
+      "acc_pct": 65.0,
+      "se": 6.21
+    }
+  },
+  "mmlu_pro_paired_vs_off_bf16": {
+    "n": 60,
+    "mean_base": 56.67,
+    "mean_new": 66.67,
+    "delta": 10.0,
+    "se_delta": 4.57,
+    "ci95": [
+      1.67,
+      20.0
+    ],
+    "boot_p": 0.0318
+  },
+  "humaneval_python_n40": {
+    "1_Dense_Oracle_BF16": {
+      "next_token_acc_pct": 91.07,
+      "mean_nll": 0.3824,
+      "ppl": 1.4658
+    },
+    "2_Official_Qwen4_BF16": {
+      "next_token_acc_pct": 90.14,
+      "mean_nll": 0.378,
+      "ppl": 1.4594
+    },
+    "3_Ctrl_OffArch_BF16": {
+      "next_token_acc_pct": 90.16,
+      "mean_nll": 0.3752,
+      "ppl": 1.4553
+    },
+    "4_Ours_HotRepair_QSA_Only_BF16": {
+      "next_token_acc_pct": 90.0,
+      "mean_nll": 0.3807,
+      "ppl": 1.4634
+    },
+    "5_Ours_HotRepair_Joint_BF16": {
+      "next_token_acc_pct": 90.84,
+      "mean_nll": 0.364,
+      "ppl": 1.4391
+    },
+    "6_Official_Qwen4_FP4": {
+      "next_token_acc_pct": 90.5,
+      "mean_nll": 0.3818,
+      "ppl": 1.4649
+    },
+    "7_Ours_HotRepair_Joint_FP4": {
+      "next_token_acc_pct": 90.21,
+      "mean_nll": 0.3685,
+      "ppl": 1.4455
+    },
+    "8_Official_Qwen4_INT2": {
+      "next_token_acc_pct": 90.58,
+      "mean_nll": 0.3631,
+      "ppl": 1.4377
+    },
+    "9_Ours_HotRepair_Joint_INT2": {
+      "next_token_acc_pct": 90.38,
+      "mean_nll": 0.3671,
+      "ppl": 1.4435
+    }
+  },
+  "humaneval_tacc_paired_vs_off_bf16": {
+    "n": 40,
+    "mean_base": 90.14,
+    "mean_new": 90.84,
+    "delta": 0.7,
+    "se_delta": 0.37,
+    "ci95": [
+      0.07,
+      1.49
+    ],
+    "boot_p": 0.0286
+  },
+  "elapsed_sec": 5417.9
+}

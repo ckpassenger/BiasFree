@@ -1,0 +1,162 @@
+{
+  "elapsed_sec": 43.6,
+  "part5a_toy_compensatory_trajectory": {
+    "1_BiasFree_Standard": {
+      "zipf_lm_ppl": 29.046,
+      "zipf_lm_ppl_sd": 0.103,
+      "final_mu_l2_norm": 11.3397,
+      "early_adam_update_abs_cos_with_mu": 0.6107,
+      "corr_bias_with_log_freq": 0.986,
+      "dense_softmax_recall_acc_pct": 98.11,
+      "block_pool_raw_recall_acc_pct": 80.4,
+      "block_pool_dc_stripped_recall_acc_pct": 74.32,
+      "train_mode_prefix_causality_max_diff": 0.0,
+      "trajectory_final_dc_pct": {
+        "0": 12.44,
+        "30": 80.37,
+        "60": 80.63,
+        "120": 83.79,
+        "200": 82.89
+      },
+      "trajectory_final_dc_sd": {
+        "0": 1.27,
+        "30": 2.03,
+        "60": 0.28,
+        "120": 1.0,
+        "200": 0.55
+      },
+      "trajectory_block_cos": {
+        "0": 0.6981,
+        "30": 0.9116,
+        "60": 0.9163,
+        "120": 0.9363,
+        "200": 0.9196
+      },
+      "trajectory_block_cos_sd": {
+        "0": 0.014,
+        "30": 0.0247,
+        "60": 0.0179,
+        "120": 0.0068,
+        "200": 0.0122
+      }
+    },
+    "1b_ExplicitBias_SameLR": {
+      "zipf_lm_ppl": 29.218,
+      "zipf_lm_ppl_sd": 0.389,
+      "final_mu_l2_norm": 11.3855,
+      "early_adam_update_abs_cos_with_mu": 0.6276,
+      "corr_bias_with_log_freq": 0.9864,
+      "dense_softmax_recall_acc_pct": 99.61,
+      "block_pool_raw_recall_acc_pct": 83.3,
+      "block_pool_dc_stripped_recall_acc_pct": 77.41,
+      "train_mode_prefix_causality_max_diff": 0.0,
+      "trajectory_final_dc_pct": {
+        "0": 12.59,
+        "30": 81.01,
+        "60": 81.42,
+        "120": 83.92,
+        "200": 83.13
+      },
+      "trajectory_final_dc_sd": {
+        "0": 1.26,
+        "30": 1.02,
+        "60": 0.6,
+        "120": 0.63,
+        "200": 0.29
+      },
+      "trajectory_block_cos": {
+        "0": 0.6981,
+        "30": 0.909,
+        "60": 0.9137,
+        "120": 0.9336,
+        "200": 0.9113
+      },
+      "trajectory_block_cos_sd": {
+        "0": 0.014,
+        "30": 0.042,
+        "60": 0.0407,
+        "120": 0.0304,
+        "200": 0.0182
+      }
+    },
+    "1c_ExplicitBias_FanInLR": {
+      "zipf_lm_ppl": 29.089,
+      "zipf_lm_ppl_sd": 0.21,
+      "final_mu_l2_norm": 11.2468,
+      "early_adam_update_abs_cos_with_mu": 0.6143,
+      "corr_bias_with_log_freq": 0.9861,
+      "dense_softmax_recall_acc_pct": 99.64,
+      "block_pool_raw_recall_acc_pct": 85.29,
+      "block_pool_dc_stripped_recall_acc_pct": 78.29,
+      "train_mode_prefix_causality_max_diff": 0.0,
+      "trajectory_final_dc_pct": {
+        "0": 12.59,
+        "30": 79.74,
+        "60": 79.72,
+        "120": 83.82,
+        "200": 82.5
+      },
+      "trajectory_final_dc_sd": {
+        "0": 1.26,
+        "30": 1.22,
+        "60": 0.62,
+        "120": 0.88,
+        "200": 0.8
+      },
+      "trajectory_block_cos": {
+        "0": 0.6981,
+        "30": 0.9063,
+        "60": 0.9112,
+        "120": 0.9303,
+        "200": 0.9067
+      },
+      "trajectory_block_cos_sd": {
+        "0": 0.014,
+        "30": 0.0531,
+        "60": 0.0552,
+        "120": 0.0377,
+        "200": 0.0342
+      }
+    },
+    "2_ExplicitBias_Plus_Unbundled": {
+      "zipf_lm_ppl": 29.53,
+      "zipf_lm_ppl_sd": 0.081,
+      "final_mu_l2_norm": 1.1688,
+      "early_adam_update_abs_cos_with_mu": 0.6255,
+      "corr_bias_with_log_freq": 0.9939,
+      "dense_softmax_recall_acc_pct": 99.58,
+      "block_pool_raw_recall_acc_pct": 82.81,
+      "block_pool_dc_stripped_recall_acc_pct": 79.33,
+      "train_mode_prefix_causality_max_diff": 0.0,
+      "trajectory_final_dc_pct": {
+        "0": 12.59,
+        "30": 55.84,
+        "60": 34.73,
+        "120": 12.52,
+        "200": 5.32
+      },
+      "trajectory_final_dc_sd": {
+        "0": 1.26,
+        "30": 7.96,
+        "60": 4.02,
+        "120": 5.12,
+        "200": 1.25
+      },
+      "trajectory_block_cos": {
+        "0": 0.6981,
+        "30": 0.4958,
+        "60": 0.1567,
+        "120": 0.1688,
+        "200": 0.0139
+      },
+      "trajectory_block_cos_sd": {
+        "0": 0.014,
+        "30": 0.0913,
+        "60": 0.0327,
+        "120": 0.0694,
+        "200": 0.0026
+      }
+    }
+  },
+  "note_part5b": "Multi-domain CSA+MoE factorial pretraining is unified in results_norm_essence_5way_pretraining.json"
+}
