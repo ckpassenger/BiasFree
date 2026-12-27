@@ -1,0 +1,145 @@
+{
+  "model": "Qwen4-35B-A3B (40L Native QSA + GDN + 256E MoE + PLE, 1-GPU Official Stock BF16 + B=2048, cap=8000)",
+  "shard_id": 0,
+  "num_shards": 1,
+  "completed": 32,
+  "total_target": 32,
+  "elapsed_hours": 499548.02,
+  "overall": {
+    "n": 32,
+    "mean_prefix_tokens": 53766.0,
+    "arms": {
+      "bf16_wiener2d_2048": {
+        "score": 52.87,
+        "em_pct": 31.25,
+        "closed_pct": 100.0,
+        "overthink_trapped_pct": 0.0,
+        "mean_tokens_all": 3355.7,
+        "mean_cot_tokens_all": 3043.4,
+        "mean_tokens_closed": 3355.7,
+        "mean_cot_tokens_closed": 3043.4,
+        "mean_doubt_count": 53.75,
+        "mean_rep8_loops": 357.84,
+        "mean_prefix_recopy5": 9.34,
+        "mean_evidence_recall_pct": 19.7
+      }
+    },
+    "budget_curve": {
+      "bf16_wiener2d_2048": {
+        "score_at_1536": 21.28,
+        "score_at_2048": 24.62,
+        "score_at_3072": 38.14,
+        "score_at_4096": 44.39,
+        "score_at_6144": 50.56,
+        "score_at_8000": 52.87
+      }
+    },
+    "paired": {},
+    "n_dense_gt_raw": 0
+  },
+  "by_suite": {
+    "longbench_v2_64k": {
+      "n": 9,
+      "mean_prefix_tokens": 58673.8,
+      "arms": {
+        "bf16_wiener2d_2048": {
+          "score": 66.67,
+          "em_pct": 66.67,
+          "closed_pct": 100.0,
+          "overthink_trapped_pct": 0.0,
+          "mean_tokens_all": 2920.2,
+          "mean_cot_tokens_all": 2342.4,
+          "mean_tokens_closed": 2920.2,
+          "mean_cot_tokens_closed": 2342.4,
+          "mean_doubt_count": 27.78,
+          "mean_rep8_loops": 180.56,
+          "mean_prefix_recopy5": 28.0,
+          "mean_evidence_recall_pct": null
+        }
+      },
+      "budget_curve": {
+        "bf16_wiener2d_2048": {
+          "score_at_1536": 22.22,
+          "score_at_2048": 22.22,
+          "score_at_3072": 44.44,
+          "score_at_4096": 55.56,
+          "score_at_6144": 66.67,
+          "score_at_8000": 66.67
+        }
+      },
+      "paired": {},
+      "n_dense_gt_raw": 0
+    },
+    "musique_64k_multihop": {
+      "n": 11,
+      "mean_prefix_tokens": 66298.2,
+      "arms": {
+        "bf16_wiener2d_2048": {
+          "score": 57.79,
+          "em_pct": 36.36,
+          "closed_pct": 100.0,
+          "overthink_trapped_pct": 0.0,
+          "mean_tokens_all": 3134.4,
+          "mean_cot_tokens_all": 2905.7,
+          "mean_tokens_closed": 3134.4,
+          "mean_cot_tokens_closed": 2905.7,
+          "mean_doubt_count": 78.09,
+          "mean_rep8_loops": 553.82,
+          "mean_prefix_recopy5": 2.55,
+          "mean_evidence_recall_pct": 16.19
+        }
+      },
+      "budget_curve": {
+        "bf16_wiener2d_2048": {
+          "score_at_1536": 31.82,
+          "score_at_2048": 39.61,
+          "score_at_3072": 48.7,
+          "score_at_4096": 57.79,
+          "score_at_6144": 57.79,
+          "score_at_8000": 57.79
+        }
+      },
+      "paired": {},
+      "n_dense_gt_raw": 0
+    },
+    "repobench_p_long": {
+      "n": 12,
+      "mean_prefix_tokens": 38597.3,
+      "arms": {
+        "bf16_wiener2d_2048": {
+          "score": 38.01,
+          "em_pct": 0.0,
+          "closed_pct": 100.0,
+          "overthink_trapped_pct": 0.0,
+          "mean_tokens_all": 3885.2,
+          "mean_cot_tokens_all": 3695.2,
+          "mean_tokens_closed": 3885.2,
+          "mean_cot_tokens_closed": 3695.2,
+          "mean_doubt_count": 50.92,
+          "mean_rep8_loops": 311.17,
+          "mean_prefix_recopy5": 1.58,
+          "mean_evidence_recall_pct": 22.92
+        }
+      },
+      "budget_curve": {
+        "bf16_wiener2d_2048": {
+          "score_at_1536": 10.9,
+          "score_at_2048": 12.67,
+          "score_at_3072": 23.74,
+          "score_at_4096": 23.74,
+          "score_at_6144": 31.86,
+          "score_at_8000": 38.01
+        }
+      },
+      "paired": {},
+      "n_dense_gt_raw": 0
+    }
+  },
+  "flat_metrics": {
+    "completed": 32.0,
+    "bf16_wiener2d_2048_score": 52.87,
+    "bf16_wiener2d_2048_em": 31.25,
+    "bf16_wiener2d_2048_cot_tok": 3043.4,
+    "bf16_wiener2d_2048_ev_recall": 19.7
+  }
+}
