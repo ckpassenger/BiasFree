@@ -16,14 +16,20 @@ sys.path.insert(0, str(REPO_ROOT / "experiments" / "04_qwen4_35b_sparse_moe"))
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "05_adaptation_and_pretraining"))
 
 from biasfree import (
+    AnchorLockedEntrance,
     CenteredPassagePooler,
     CrossLayerDraftAligner,
     FunctionPreservingRouterReparam,
     RunningCenterRMSNorm,
+    SinkAndDualBankEqualizer,
+    SubspaceRouterProjector,
     TruncationGatedMoERouter,
     UnbundledOverlapSparseIndexer,
+    ZeroTrainRotaryKeyProjector,
     quant_fp4_ue8m0,
     quant_int2_ue8m0,
+    score_space_trend_projection,
+    stable_rotary_frequency_mask,
 )
 from run_from_scratch_norm_5way import UnifiedNormStudyLM
 from train_ultracompact_geometric_qsa import ControlCompactOfficialQSA, UltraCompactGeometricQSA
@@ -238,6 +244,65 @@ def test_same_checkpoint_eval_override_zero_future_leak_and_param_counts() -> No
     assert sum(p.numel() for p in r_mod.parameters() if p.requires_grad) == 273
 
 
+def test_zerotrain_rotary_key_projector_and_entrance_operators() -> None:
+    """Verify ZeroTrain parameter-free rotary-key projection (Eq. 7), causality, and subspace projections."""
+    torch.manual_seed(11)
+    inv_freq = 1.0 / (10000000.0 ** (torch.arange(0, 64, 2, dtype=torch.float32) / 64.0))
+    proj = ZeroTrainRotaryKeyProjector(inv_freq, reference_half_span=2048.0, sink_blocks=1)
+    assert sum(p.numel() for p in proj.parameters()) == 0
+
+    # Sub-cycle plane preserves recency (w -> 0); highest-frequency multi-cycle plane attenuates carrier (w -> 1)
+    w_cont = stable_rotary_frequency_mask(inv_freq, half_span=2048.0)
+    w_disc = stable_rotary_frequency_mask(inv_freq, num_blocks=1024, block_stride=4.0, discrete_dirichlet=True)
+    assert float(w_cont[0].item()) > 0.999 and float(w_cont[31].item()) < 1e-4
+    assert float((w_cont - w_disc).abs().max().item()) < 5e-3
+
+    # Strict prefix causality & unrotated NoPE preservation on [64 blocks, 128 dims]
+    k_pre = torch.randn(64, 128) + 1.5
+    k_cf = k_pre.clone()
+    k_cf[33:] = -3.0 * k_cf[33:] + 4.0
+    pos_g = torch.arange(0, 64 * 4, 4, dtype=torch.float32)
+
+    k_proj_a = proj.project_pre_rope_keys(k_pre)
+    k_proj_b = proj.project_pre_rope_keys(k_cf)
+    # Unrotated slice [64:] is strictly bit-identical to stock k_pre[:, 64:]
+    assert float((k_proj_a[:, 64:] - k_pre[:, 64:]).abs().max().item()) < 1e-6
+    # Blocks 0..32 depend zero on future blocks >= 33
+    assert float((k_proj_a[:33] - k_proj_b[:33]).abs().max().item()) == 0.0
+
+    k_rot = proj.encode_rotated_keys(k_pre, pos_g)
+    q_pre = torch.randn(2, 4, 128)
+    scores = proj.score(q_pre, torch.tensor([128.0, 240.0]), k_rot)
+    assert scores.shape == (2, 64)
+
+    # Score-space trend projection preserves constant + linear trends identically
+    g_lin = torch.linspace(-1.0, 1.0, 64)
+    pure_trend = 2.5 + 1.3 * g_lin
+    assert float((score_space_trend_projection(pure_trend, pure_trend) - pure_trend).abs().max().item()) < 1e-5
+
+    # Router nullspace projection cancels centered logit drift A * Delta_mu while preserving nullspace
+    w_r = torch.randn(16, 64)
+    sub_proj = SubspaceRouterProjector(w_r, center_experts=True)
+    x_anc = torch.randn(32, 64) + 0.5
+    mu_anc = x_anc.mean(0)
+    drift = torch.randn(64) * 3.0
+    x_drifted = x_anc + drift
+    x_fixed = sub_proj(x_drifted, mu_anc)
+    pw = w_r - w_r.mean(0, keepdim=True)
+    assert float(((x_fixed.mean(0) - mu_anc) @ pw.T).abs().max().item()) < 5e-5
+
+    # Anchor mean & variance lock + virtual-sink readout restoration
+    lock = AnchorLockedEntrance(64)
+    lock.lock_anchor(x_anc)
+    x_locked = lock(x_drifted * 2.5)
+    assert float((x_locked.mean(0) - mu_anc).abs().max().item()) < 1e-5
+
+    real_logits = torch.randn(32) - 3.0
+    dc = SinkAndDualBankEqualizer.virtual_sink_logit_shift(real_logits, sink_logit=1.0, target_mass=0.66)
+    probs_real = torch.exp(real_logits + dc).sum() / (torch.exp(real_logits + dc).sum() + torch.exp(torch.tensor(1.0)))
+    assert abs(float(probs_real.item()) - 0.66) < 1e-4
+
+
 if __name__ == "__main__":
     test_passage_pooler_removes_cone_collapse()
     test_router_reparam_exact_step0_equivalence()
@@ -247,4 +312,5 @@ if __name__ == "__main__":
     test_running_center_norm_strict_prefix_causality()
     test_draft_aligner()
     test_same_checkpoint_eval_override_zero_future_leak_and_param_counts()
-    print("[PASS] All 8 boundary calibration, causality, eval-leak & seed-7 regression tests succeeded.")
+    test_zerotrain_rotary_key_projector_and_entrance_operators()
+    print("[PASS] All 9 ZeroTrain & boundary calibration, causality, and regression tests succeeded.")
