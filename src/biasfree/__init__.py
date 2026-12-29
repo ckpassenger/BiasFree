@@ -13,6 +13,8 @@ from .quantization import hadamard_transform, quant_fp4_ue8m0, quant_int2_ue8m0
 from .zerotrain import (
     AnchorLockedEntrance,
     SinkAndDualBankEqualizer,
+    StackedCSA4to1ZeroTrainQSAIndexer,
+    StreamingZeroTrainQSAIndexer,
     SubspaceRouterProjector,
     ZeroTrainRotaryKeyProjector,
     causal_prefix_mean_skip_sink,
@@ -34,6 +36,8 @@ __all__ = [
     "stable_rotary_frequency_mask",
     "causal_prefix_mean_skip_sink",
     "ZeroTrainRotaryKeyProjector",
+    "StreamingZeroTrainQSAIndexer",
+    "StackedCSA4to1ZeroTrainQSAIndexer",
     "score_space_trend_projection",
     "SubspaceRouterProjector",
     "AnchorLockedEntrance",
