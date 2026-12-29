@@ -79,6 +79,21 @@ KEY_ONLY_ARMS: Tuple[Tuple[str, str, int, str], ...] = (
     ("bf16_ropeonly_2048", "zerotrain_rope_only", 2048, "bf16"),
 )
 
+KEY_ONLY_2ARM_ARMS: Tuple[Tuple[str, str, int, str], ...] = (
+    ("bf16_raw_2048", "raw", 2048, "bf16"),
+    ("bf16_zerotrain_2048", "zerotrain_key_only", 2048, "bf16"),
+)
+
+FACTORY_3ARM_CSA_ARMS: Tuple[Tuple[str, str, int, str], ...] = (
+    ("bf16_raw_2048", "raw", 2048, "bf16"),
+    ("bf16_zerotrain_2048", "zerotrain_key_only", 2048, "bf16"),
+    ("bf16_csa4to1_zt_2048", "zerotrain_csa4to1_stacked", 2048, "bf16"),
+)
+
+FACTORY_CSA_ONLY_ARMS: Tuple[Tuple[str, str, int, str], ...] = (
+    ("bf16_csa4to1_zt_2048", "zerotrain_csa4to1_stacked", 2048, "bf16"),
+)
+
 WIENER2D_ONLY_ARMS: Tuple[Tuple[str, str, int, str], ...] = (
     ("bf16_wiener2d_2048", "zerotrain_wiener2d", 2048, "bf16"),
 )
@@ -268,8 +283,10 @@ def _gdn_chunk_prefill_slice(
     g: torch.Tensor,
     beta: torch.Tensor,
     chunk_size: int = 64,
+    initial_state: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor]:
-    """Single head-slice exact chunked Gated DeltaNet prefill (`B=1, L, Hs, dv` -> `out [1, L, Hs, dv]`, `state [1, Hs, dk, dv]`)."""
+    """Single head-slice exact chunked Gated DeltaNet prefill (`[B, L, Hs, dv]` -> `out [B, L, Hs, dv]`, `state [B, Hs, dk, dv]`),
+    supporting non-zero `initial_state` for chunked continuation across sparse QSA prefill!"""
     dtype = query.dtype
     B, L, Hs, dk = key.shape
     dv = value.shape[-1]
@@ -309,7 +326,7 @@ def _gdn_chunk_prefill_slice(
     k_cd = ut_inv @ dec_kb
     del ut_inv, dec_kb
 
-    state = torch.zeros((B, Hs, dk, dv), dtype=torch.float32, device=query.device)
+    state = torch.zeros((B, Hs, dk, dv), dtype=torch.float32, device=query.device) if initial_state is None else initial_state.float().clone()
     out_bf = torch.empty((B, Hs, nc, chunk_size, dv), dtype=dtype, device=query.device)
     query = query * cum_decay.exp().unsqueeze(-1)
     key = key * (cum_decay[..., -1:] - cum_decay).exp().unsqueeze(-1)
@@ -335,8 +352,10 @@ def gdn_chunk_prefill(
     beta: torch.Tensor,
     chunk_size: int = 64,
     head_block: int = 12,
+    initial_state: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor]:
-    """Head-sliced exact chunked Gated DeltaNet prefill (`100%` bit-identical across all `Hv=48` heads, `4x` lower peak temp VRAM)."""
+    """Head-sliced exact chunked Gated DeltaNet prefill (`100%` bit-identical across all heads, `4x` lower peak temp VRAM),
+    supporting `initial_state` continuation across chunked sparse prefill."""
     B, L, Hk, dk = key.shape
     Hv, dv = value.shape[-2:]
     rep = Hv // Hk
@@ -345,7 +364,7 @@ def gdn_chunk_prefill(
     if Hv <= head_block:
         q_exp = query.repeat_interleave(rep, dim=2) if rep > 1 else query
         k_exp = key.repeat_interleave(rep, dim=2) if rep > 1 else key
-        return _gdn_chunk_prefill_slice(q_exp, k_exp, value, g, beta, chunk_size=chunk_size)
+        return _gdn_chunk_prefill_slice(q_exp, k_exp, value, g, beta, chunk_size=chunk_size, initial_state=initial_state)
 
     out_all = torch.empty((B, L, Hv, dv), dtype=query.dtype, device=query.device)
     state_all = torch.empty((B, Hv, dk, dv), dtype=torch.float32, device=query.device)
@@ -354,6 +373,7 @@ def gdn_chunk_prefill(
         hk0, hk1 = h0 // rep, h1 // rep
         q_s = query[:, :, hk0:hk1, :].repeat_interleave(rep, dim=2) if rep > 1 else query[:, :, h0:h1, :]
         k_s = key[:, :, hk0:hk1, :].repeat_interleave(rep, dim=2) if rep > 1 else key[:, :, h0:h1, :]
+        init_s = initial_state[:, h0:h1, :, :] if initial_state is not None else None
         o_s, s_s = _gdn_chunk_prefill_slice(
             q_s,
             k_s,
@@ -361,6 +381,7 @@ def gdn_chunk_prefill(
             g[:, :, h0:h1],
             beta[:, :, h0:h1],
             chunk_size=chunk_size,
+            initial_state=init_s,
         )
         out_all[:, :, h0:h1, :] = o_s
         state_all[:, h0:h1, :, :] = s_s
@@ -942,7 +963,9 @@ class NativeQwen4PipelineEngine:
         wiener_q64 = torch.cat([wiener_q32, wiener_q32], dim=-1).contiguous()
 
         k_f = ik_mean_raw.float()                                           # [Ng, 128]
-        mu_k_1d = k_f[1:int_end].mean(dim=0) if int_end > 1 else k_f.mean(dim=0)  # [128] uniform across prefix candidates!
+        mu_k_1d = k_f[1:].mean(dim=0) if Ng > 1 else k_f.mean(dim=0)        # [128] uniform across prefix candidates!
+        mu_k_sum_init = k_f[1:].sum(dim=0) if Ng > 1 else k_f.sum(dim=0)
+        mu_k_cnt_init = max(1, Ng - 1)
         mu_k = mu_k_1d.unsqueeze(0).expand_as(k_f)                          # [Ng, 128]
 
         half_span = max(1.0, float((Ng - 1) * 4) * 0.5)
@@ -967,6 +990,8 @@ class NativeQwen4PipelineEngine:
             "k_zt_bf16": k_zt_bf16,
             "k_ropeonly_bf16": k_ropeonly_bf16,
             "k_zt_int2": k_zt_int2,
+            "mu_k_sum_init": mu_k_sum_init,
+            "mu_k_cnt_init": mu_k_cnt_init,
             "dc_nope": dc_nope,                       # [4] uniform per-head NoPE ReLU baseline
             "w64": w64,                               # [64]
             "mu_q_pref": mu_q_pref,                   # [4, 128]
@@ -982,11 +1007,19 @@ class NativeQwen4PipelineEngine:
         qsa_cache: Dict[str, Any],
         qsa_mode: str,
         quant_mode: str,
+        k_suf_raw_bf16: Optional[torch.Tensor] = None,
+        k_suf_raw_int2: Optional[torch.Tensor] = None,
+        k_suf_zt_bf16: Optional[torch.Tensor] = None,
+        k_suf_zt_int2: Optional[torch.Tensor] = None,
+        k_suf_ropeonly: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
-        """Scores `Ng` prefix 4-token groups for pre-projected `qn_i: [L_q, 4, 128]` float32 -> `[L_q, Ng]` float32."""
+        """Scores full-stream `[0 .. Ng + N_suf)` 4-token groups for pre-projected `qn_i: [L_q, 4, 128]` float32."""
+        def _cat(k_pref: torch.Tensor, k_s: Optional[torch.Tensor]) -> torch.Tensor:
+            return torch.cat([k_pref, k_s], dim=0) if (k_s is not None and k_s.shape[0] > 0) else k_pref
+
         if qsa_mode == "raw":
             qr_stat = self.apply_p_rope(qn_i.to(x_dtype), cos_q[:, None, :], sin_q[:, None, :]).float()
-            kg = qsa_cache["k_raw_bf16"] if quant_mode == "bf16" else qsa_cache["k_raw_int2"]
+            kg = _cat(qsa_cache["k_raw_bf16"], k_suf_raw_bf16) if quant_mode == "bf16" else _cat(qsa_cache["k_raw_int2"], k_suf_raw_int2)
             dots = torch.einsum("qhd,gd->qhg", qr_stat, kg) * (128.0 ** -0.5)
             return F.relu(dots).sum(dim=1)
 
@@ -1009,12 +1042,14 @@ class NativeQwen4PipelineEngine:
             qn_deb = qn_i.clone()
             qn_deb[..., :64] = q64 - a64 * m64
             qr_deb = self.apply_p_rope(qn_deb.to(x_dtype), cos_q[:, None, :], sin_q[:, None, :]).float()
-            dots = torch.einsum("qhd,gd->qhg", qr_deb, qsa_cache["k_ropeonly_bf16"]) * (128.0 ** -0.5)
+            kg = _cat(qsa_cache["k_ropeonly_bf16"], k_suf_ropeonly)
+            dots = torch.einsum("qhd,gd->qhg", qr_deb, kg) * (128.0 ** -0.5)
             return F.relu(dots).sum(dim=1)
 
         if qsa_mode == "zerotrain_key_only":
             qr_stat = self.apply_p_rope(qn_i.to(x_dtype), cos_q[:, None, :], sin_q[:, None, :]).float()
-            dots = torch.einsum("qhd,gd->qhg", qr_stat, qsa_cache["k_ropeonly_bf16"]) * (128.0 ** -0.5)
+            kg = _cat(qsa_cache["k_ropeonly_bf16"], k_suf_ropeonly)
+            dots = torch.einsum("qhd,gd->qhg", qr_stat, kg) * (128.0 ** -0.5)
             return F.relu(dots).sum(dim=1)
 
         if qsa_mode == "zerotrain_rope_only":
@@ -1024,7 +1059,8 @@ class NativeQwen4PipelineEngine:
             qn_deb = qn_i.clone()
             qn_deb[..., :64] = qn_i[..., :64] - alpha_r * (mu_q[..., :64] * w64)
             qr_deb = self.apply_p_rope(qn_deb.to(x_dtype), cos_q[:, None, :], sin_q[:, None, :]).float()
-            dots = torch.einsum("qhd,gd->qhg", qr_deb, qsa_cache["k_ropeonly_bf16"]) * (128.0 ** -0.5)
+            kg = _cat(qsa_cache["k_ropeonly_bf16"], k_suf_ropeonly)
+            dots = torch.einsum("qhd,gd->qhg", qr_deb, kg) * (128.0 ** -0.5)
             return F.relu(dots).sum(dim=1)
 
         if qsa_mode == "zerotrain":
@@ -1038,7 +1074,7 @@ class NativeQwen4PipelineEngine:
             qn_deb[..., 64:] = qn_i[..., 64:] - gamma_n * mu_q[..., 64:]
             qr_deb = self.apply_p_rope(qn_deb.to(x_dtype), cos_q[:, None, :], sin_q[:, None, :]).float()
 
-            k_tot = qsa_cache["k_zt_bf16"] if quant_mode == "bf16" else qsa_cache["k_zt_int2"]
+            k_tot = _cat(qsa_cache["k_zt_bf16"], k_suf_zt_bf16) if quant_mode == "bf16" else _cat(qsa_cache["k_zt_int2"], k_suf_zt_int2)
             z = (torch.einsum("qhd,gd->qhg", qr_deb, k_tot) + gamma_n * qsa_cache["dc_nope"].view(1, 4, 1)) * (128.0 ** -0.5)
             return F.relu(z).sum(dim=1)
 
@@ -1168,7 +1204,6 @@ class NativeQwen4PipelineEngine:
         cap: int = 6144,
         ev_token_spans: Optional[Sequence[Sequence[int]]] = None,
         progress_cb: Optional[Any] = None,
-        force_close_at: Optional[int] = None,
     ) -> Dict[str, Dict[str, Any]]:
         """Runs all `A` arms in one shared-prefix pass, dynamically shrinking the active batch as arms finish `<|im_end|>`!"""
         A = len(arm_specs)
@@ -1177,7 +1212,6 @@ class NativeQwen4PipelineEngine:
         max_suf = L_q + cap + 16
         scale = self.d_head ** -0.5
         stop_ids = {248046, 248044}  # <|im_end|>, <|endoftext|>
-        close_seq = self.tokenizer.encode("\n</think>\n", add_special_tokens=False).ids if force_close_at else []
         think_close_toks = set(self.tokenizer.encode("</think>", add_special_tokens=False).ids)
 
         Ng = P // 4
@@ -1191,6 +1225,7 @@ class NativeQwen4PipelineEngine:
             for dev in self.devices
         } if ev_grp_set else {}
 
+        max_suf_groups = (max_suf // 4) + 2
         live: List[Dict[str, Any]] = []
         for li, bc in enumerate(base_caches):
             dev = self.layers[li]["dev"]
@@ -1203,12 +1238,20 @@ class NativeQwen4PipelineEngine:
                     "ple_tail": pt,
                 })
             else:
+                qc = bc["qsa"]
                 live.append({
                     "type": "attn",
                     "k_suf": torch.empty((A, self.hkv, max_suf, self.d_head), dtype=torch.bfloat16, device=dev),
                     "v_suf": torch.empty((A, self.hkv, max_suf, self.d_head), dtype=torch.bfloat16, device=dev),
-                    "fixed_head": torch.zeros(1, device=dev, dtype=torch.long),
-                    "fixed_tail": torch.arange(max(1, Ng - 3), Ng, device=dev, dtype=torch.long),
+                    "ik_suf_pre": torch.empty((A, max_suf, 128), dtype=torch.float32, device=dev),
+                    "qsa_suf_raw_bf16": torch.empty((A, max_suf_groups, 128), dtype=torch.float32, device=dev),
+                    "qsa_suf_raw_int2": torch.empty((A, max_suf_groups, 128), dtype=torch.float32, device=dev),
+                    "qsa_suf_zt_bf16": torch.empty((A, max_suf_groups, 128), dtype=torch.float32, device=dev),
+                    "qsa_suf_zt_int2": torch.empty((A, max_suf_groups, 128), dtype=torch.float32, device=dev),
+                    "qsa_suf_ropeonly": torch.empty((A, max_suf_groups, 128), dtype=torch.float32, device=dev),
+                    "mu_sum": qc["mu_k_sum_init"].unsqueeze(0).expand(A, -1).clone(),
+                    "mu_cnt": int(qc["mu_k_cnt_init"]),
+                    "suf_groups_built": 0,
                     "ple_tail": pt,
                 })
 
@@ -1218,7 +1261,6 @@ class NativeQwen4PipelineEngine:
         gen_ids: List[List[int]] = [[] for _ in range(A)]
         ended: List[Optional[str]] = [None] * A
         think_seen: List[bool] = [False] * A
-        force_queues: List[List[int]] = [[] for _ in range(A)]
         ev_recall_sum = [0.0] * A
         ev_recall_cnt = [0] * A
         last_prog_ts = time.time()
@@ -1330,8 +1372,56 @@ class NativeQwen4PipelineEngine:
                         st["v_suf"][act_dev, :, suf_len : suf_len + L_in, :] = vp
                     tot_suf = suf_len + L_in
 
-                    iq_all = F.linear(x_in, at["iqk_proj"])[..., :512]
+                    iqk_all = F.linear(x_in, at["iqk_proj"])
+                    iq_all, ik_all = torch.split(iqk_all, [512, 128], dim=-1)
                     qn_all = self.rms_1plus(iq_all.view(B_act, L_in, 4, 128), at["iq_norm"]).float()
+
+                    if all_active:
+                        st["ik_suf_pre"][:, suf_len : tot_suf, :] = ik_all.float()
+                    else:
+                        st["ik_suf_pre"][act_dev, suf_len : tot_suf, :] = ik_all.float()
+
+                    # Append newly completed 4-token suffix groups into the dynamic QSA indexer cache (100% official full-stream QSA!)
+                    new_suf_groups = tot_suf // 4
+                    old_suf_groups = st["suf_groups_built"]
+                    if new_suf_groups > old_suf_groups:
+                        qc = bc["qsa"]
+                        w64 = qc["w64"]
+                        for sg in range(old_suf_groups, new_suf_groups):
+                            s0, s1 = sg * 4, (sg + 1) * 4
+                            ik_slice = st["ik_suf_pre"][:, s0:s1, :] if all_active else st["ik_suf_pre"][act_dev, s0:s1, :]
+                            ik_grp_new = self.rms_1plus(ik_slice.mean(dim=1).to(x_in.dtype), at["ik_norm"]).float()
+                            cos_g, sin_g = self.get_cos_sin(1, (Ng + sg) * 4, dev)
+                            k_raw_bf16_new = self.apply_p_rope(ik_grp_new.to(x_in.dtype), cos_g, sin_g).float()
+                            k_raw_int2_new = self.apply_p_rope(quant_int2_per_vec(ik_grp_new).to(x_in.dtype), cos_g, sin_g).float()
+
+                            if all_active:
+                                st["mu_sum"] = st["mu_sum"] + ik_grp_new
+                                mu_cur = st["mu_sum"] / float(st["mu_cnt"] + 1)
+                            else:
+                                st["mu_sum"][act_dev] = st["mu_sum"][act_dev] + ik_grp_new
+                                mu_cur = st["mu_sum"][act_dev] / float(st["mu_cnt"] + 1)
+                            st["mu_cnt"] += 1
+
+                            dyn_k_new = ik_grp_new - mu_cur
+                            mu_kept_new = torch.cat([(1.0 - w64).unsqueeze(0) * mu_cur[:, :64], mu_cur[:, 64:]], dim=-1)
+                            k_zt_bf16_new = self.apply_p_rope((dyn_k_new + mu_kept_new).to(x_in.dtype), cos_g, sin_g).float()
+                            k_zt_int2_new = self.apply_p_rope((quant_int2_per_vec(dyn_k_new) + mu_kept_new).to(x_in.dtype), cos_g, sin_g).float()
+                            k_ro_new = torch.cat([k_zt_bf16_new[:, :64], k_raw_bf16_new[:, 64:]], dim=-1)
+
+                            if all_active:
+                                st["qsa_suf_raw_bf16"][:, sg, :] = k_raw_bf16_new
+                                st["qsa_suf_raw_int2"][:, sg, :] = k_raw_int2_new
+                                st["qsa_suf_zt_bf16"][:, sg, :] = k_zt_bf16_new
+                                st["qsa_suf_zt_int2"][:, sg, :] = k_zt_int2_new
+                                st["qsa_suf_ropeonly"][:, sg, :] = k_ro_new
+                            else:
+                                st["qsa_suf_raw_bf16"][act_dev, sg, :] = k_raw_bf16_new
+                                st["qsa_suf_raw_int2"][act_dev, sg, :] = k_raw_int2_new
+                                st["qsa_suf_zt_bf16"][act_dev, sg, :] = k_zt_bf16_new
+                                st["qsa_suf_zt_int2"][act_dev, sg, :] = k_zt_int2_new
+                                st["qsa_suf_ropeonly"][act_dev, sg, :] = k_ro_new
+                        st["suf_groups_built"] = new_suf_groups
 
                     suf_causal = None
                     if L_in > 1:
@@ -1347,8 +1437,9 @@ class NativeQwen4PipelineEngine:
                         qa_i = qr[bi].view(self.hkv, self.gqa, L_in, self.d_head)
                         ks_i = st["k_suf"][ai, :, :tot_suf, :]
                         vs_i = st["v_suf"][ai, :, :tot_suf, :]
+                        T_end = P + tot_suf
 
-                        if qmode == "dense" or P <= bud:
+                        if qmode == "dense" or T_end <= bud:
                             kp_sel = bc["kr"][0]
                             vp_sel = bc["vp"][0]
                             if ev_gt is not None:
@@ -1374,43 +1465,83 @@ class NativeQwen4PipelineEngine:
                                     n_p = kp_sel.shape[1]
                                     ao_arms[bi, :, :, q0:q1, :] = torch.matmul(pr[..., :n_p], vp_sel.unsqueeze(1)) + torch.matmul(pr[..., n_p:], vs_i.unsqueeze(1))
                         else:
-                            sc_g = self.score_qsa_arm(qn_all[bi], x_in.dtype, cos_s, sin_s, bc["qsa"], qmode, quant_m)
-                            g_bud = max(3, (bud - 16) // 4)
-                            int_end = max(2, Ng - 3)
-                            k_pick = min(g_bud, int_end - 1)
+                            # Official HF `select_compression_indices(scores, attention_mask, budget, group_size=4)`:
+                            #   - `own_group = q_pos // 4` unconditionally keeps `[own_group * 4 .. q_pos]` (`1..4` causal tokens)
+                            #   - `k_prior = max(1, (bud - 4) // 4)` strictly earlier complete groups `[0 .. own_group - 1]`
+                            #     compete purely via `topk(k_prior)` across BOTH prefix `[0 .. Ng-1]` AND generated suffix `[Ng .. own_group-1]`!
+                            n_sg = st["suf_groups_built"]
+                            sc_g = self.score_qsa_arm(
+                                qn_all[bi],
+                                x_in.dtype,
+                                cos_s,
+                                sin_s,
+                                bc["qsa"],
+                                qmode,
+                                quant_m,
+                                k_suf_raw_bf16=st["qsa_suf_raw_bf16"][ai, :n_sg],
+                                k_suf_raw_int2=st["qsa_suf_raw_int2"][ai, :n_sg],
+                                k_suf_zt_bf16=st["qsa_suf_zt_bf16"][ai, :n_sg],
+                                k_suf_zt_int2=st["qsa_suf_zt_int2"][ai, :n_sg],
+                                k_suf_ropeonly=st["qsa_suf_ropeonly"][ai, :n_sg],
+                            )
+                            k_prior = max(1, (bud - 4) // 4)
+
+                            def _attend_full_stream_row(qi: int, record_ev: bool) -> torch.Tensor:
+                                q_pos_i = cur_pos + qi
+                                T_cur_i = q_pos_i + 1
+                                own_grp = q_pos_i // 4
+                                qa_q = qa_i[:, :, qi : qi + 1, :]
+                                if own_grp <= k_prior:
+                                    if record_ev and ev_gt is not None:
+                                        ev_recall_sum[ai] += 1.0
+                                        ev_recall_cnt[ai] += 1
+                                    kp_all = bc["kr"][0]
+                                    vp_all = bc["vp"][0]
+                                    s_end = qi + 1 if L_in > 1 else tot_suf
+                                    lg_p = torch.matmul(qa_q, kp_all.unsqueeze(1).transpose(-1, -2)).float() * scale
+                                    lg_s = torch.matmul(qa_q, ks_i[:, :s_end, :].unsqueeze(1).transpose(-1, -2)).float() * scale
+                                    pr = F.softmax(torch.cat([lg_p, lg_s], dim=-1), dim=-1).to(torch.bfloat16)
+                                    n_p = kp_all.shape[1]
+                                    return torch.matmul(pr[..., :n_p], vp_all.unsqueeze(1)) + torch.matmul(pr[..., n_p:], vs_i[:, :s_end, :].unsqueeze(1))
+
+                                sel_g = sc_g[qi, :own_grp].topk(k_prior, dim=-1).indices.sort().values
+                                pref_mask = sel_g < Ng
+                                sel_pref_g = sel_g[pref_mask]
+                                sel_suf_g = sel_g[~pref_mask] - Ng
+                                if record_ev and ev_gt is not None:
+                                    ev_recall_sum[ai] += (
+                                        float(torch.isin(ev_gt, sel_pref_g).float().mean().item()) if sel_pref_g.numel() > 0 else 0.0
+                                    )
+                                    ev_recall_cnt[ai] += 1
+
+                                kp_parts = []
+                                vp_parts = []
+                                if sel_pref_g.numel() > 0:
+                                    kp_parts.append(bc["kr_grp"].index_select(1, sel_pref_g).reshape(self.hkv, -1, self.d_head))
+                                    vp_parts.append(bc["vp_grp"].index_select(1, sel_pref_g).reshape(self.hkv, -1, self.d_head))
+
+                                own_suf_start = own_grp * 4 - P
+                                suf_end_pos = T_cur_i - P
+                                own_suf_toks = torch.arange(own_suf_start, suf_end_pos, device=dev, dtype=torch.long)
+                                if sel_suf_g.numel() > 0:
+                                    suf_prior_toks = (sel_suf_g.unsqueeze(-1) * 4 + torch.arange(4, device=dev)).reshape(-1)
+                                    suf_tok_idx = torch.cat([suf_prior_toks, own_suf_toks], dim=0)
+                                else:
+                                    suf_tok_idx = own_suf_toks
+                                kp_parts.append(st["k_suf"][ai].index_select(1, suf_tok_idx))
+                                vp_parts.append(st["v_suf"][ai].index_select(1, suf_tok_idx))
+
+                                kp_cat = torch.cat(kp_parts, dim=1) if len(kp_parts) > 1 else kp_parts[0]
+                                vp_cat = torch.cat(vp_parts, dim=1) if len(vp_parts) > 1 else vp_parts[0]
+                                lg = torch.matmul(qa_q, kp_cat.unsqueeze(1).transpose(-1, -2)).float() * scale
+                                pr = F.softmax(lg, dim=-1).to(torch.bfloat16)
+                                return torch.matmul(pr, vp_cat.unsqueeze(1))
 
                             if L_in == 1:
-                                top_g = sc_g[0, 1:int_end].topk(k_pick, dim=-1).indices.sort().values + 1
-                                sel_g = torch.cat([st["fixed_head"], top_g, st["fixed_tail"]], dim=0)
-                                if ev_gt is not None:
-                                    ev_recall_sum[ai] += float(torch.isin(ev_gt, sel_g).float().mean().item())
-                                    ev_recall_cnt[ai] += 1
-                                kp_sel = bc["kr_grp"].index_select(1, sel_g).reshape(self.hkv, -1, self.d_head)
-                                vp_sel = bc["vp_grp"].index_select(1, sel_g).reshape(self.hkv, -1, self.d_head)
-                                lg_p = torch.matmul(qa_i, kp_sel.unsqueeze(1).transpose(-1, -2)).float() * scale
-                                lg_s = torch.matmul(qa_i, ks_i.unsqueeze(1).transpose(-1, -2)).float() * scale
-                                pr = F.softmax(torch.cat([lg_p, lg_s], dim=-1), dim=-1).to(torch.bfloat16)
-                                n_p = kp_sel.shape[1]
-                                ao_arms[bi] = torch.matmul(pr[..., :n_p], vp_sel.unsqueeze(1)) + torch.matmul(pr[..., n_p:], vs_i.unsqueeze(1))
+                                ao_arms[bi] = _attend_full_stream_row(0, record_ev=True)
                             else:
-                                top_g = sc_g[:, 1:int_end].topk(k_pick, dim=-1).indices.sort(dim=-1).values + 1
-                                if ev_gt is not None:
-                                    sel_last = torch.cat([st["fixed_head"], top_g[-1], st["fixed_tail"]], dim=0)
-                                    ev_recall_sum[ai] += float(torch.isin(ev_gt, sel_last).float().mean().item())
-                                    ev_recall_cnt[ai] += 1
                                 for qi in range(L_in):
-                                    sel_q = torch.cat([st["fixed_head"], top_g[qi], st["fixed_tail"]], dim=0)
-                                    kp_q = bc["kr_grp"].index_select(1, sel_q).reshape(self.hkv, -1, self.d_head)
-                                    vp_q = bc["vp_grp"].index_select(1, sel_q).reshape(self.hkv, -1, self.d_head)
-                                    qa_q = qa_i[:, :, qi : qi + 1, :]
-                                    lg_p = torch.matmul(qa_q, kp_q.unsqueeze(1).transpose(-1, -2)).float() * scale
-                                    lg_s = torch.matmul(qa_q, ks_i[:, : qi + 1, :].unsqueeze(1).transpose(-1, -2)).float() * scale
-                                    pr = F.softmax(torch.cat([lg_p, lg_s], dim=-1), dim=-1).to(torch.bfloat16)
-                                    n_p = kp_q.shape[1]
-                                    ao_arms[bi, :, :, qi : qi + 1, :] = (
-                                        torch.matmul(pr[..., :n_p], vp_q.unsqueeze(1))
-                                        + torch.matmul(pr[..., n_p:], vs_i[:, : qi + 1, :].unsqueeze(1))
-                                    )
+                                    ao_arms[bi, :, :, qi : qi + 1, :] = _attend_full_stream_row(qi, record_ev=(qi == L_in - 1))
 
                     ao_flat = ao_arms.permute(0, 3, 1, 2, 4).contiguous().view(B_act, L_in, self.hq * self.d_head)
                     attn_out = F.linear(ao_flat * torch.sigmoid(gate.reshape(B_act, L_in, self.hq * self.d_head)), at["o_proj"])
@@ -1429,19 +1560,11 @@ class NativeQwen4PipelineEngine:
 
             nxt_full = [0] * A
             for bi, ai in enumerate(active):
-                if force_queues[ai]:
-                    tid = force_queues[ai].pop(0)
-                else:
-                    tid = int(nxt_list[bi])
-                    if force_close_at and (step + 1) == force_close_at and not think_seen[ai] and close_seq:
-                        if "</think>" not in self.tokenizer.decode(gen_ids[ai][-256:], skip_special_tokens=False).lower():
-                            force_queues[ai] = list(close_seq[1:])
-                            tid = int(close_seq[0])
-                            think_seen[ai] = True
+                tid = int(nxt_list[bi])
                 if tid in think_close_toks:
                     think_seen[ai] = True
                 nxt_full[ai] = tid
-                if tid in stop_ids and not force_queues[ai]:
+                if tid in stop_ids:
                     ended[ai] = "eos"
                 else:
                     gen_ids[ai].append(tid)
@@ -1657,7 +1780,7 @@ def build_multibench_work_queue(items_per_real_suite: int = 25, vt_items: int = 
 
 
 def summarize_qwen4_records(records: List[Dict[str, Any]], shard_id: int, num_shards: int, total_target: int, t_start: float) -> Dict[str, Any]:
-    arm_names = list(dict.fromkeys([a[0] for a in ALL_ARMS] + [a[0] for a in ROPE_ONLY_ARMS] + [a[0] for a in KEY_ONLY_ARMS] + [a[0] for a in WIENER2D_ONLY_ARMS]))
+    arm_names = list(dict.fromkeys([a[0] for a in ALL_ARMS] + [a[0] for a in ROPE_ONLY_ARMS] + [a[0] for a in KEY_ONLY_ARMS] + [a[0] for a in WIENER2D_ONLY_ARMS] + [a[0] for a in FACTORY_3ARM_CSA_ARMS]))
 
     def _agg(sub: List[Dict[str, Any]]) -> Dict[str, Any]:
         if not sub:
@@ -1684,6 +1807,8 @@ def summarize_qwen4_records(records: List[Dict[str, Any]], shard_id: int, num_sh
 
         pairs = [
             ("bf16_2048", "bf16_raw_2048", "bf16_zerotrain_2048"),
+            ("csa4to1_vs_raw_2048", "bf16_raw_2048", "bf16_csa4to1_zt_2048"),
+            ("csa4to1_vs_zt_2048", "bf16_zerotrain_2048", "bf16_csa4to1_zt_2048"),
             ("bf16_512", "bf16_raw_512", "bf16_zerotrain_512"),
             ("int2_2048", "int2_raw_2048", "int2_zerotrain_2048"),
         ]
@@ -1737,7 +1862,7 @@ def main() -> None:
     ap.add_argument("--items-per-suite", type=int, default=25)
     ap.add_argument("--vt-items", type=int, default=25)
     ap.add_argument("--effort", type=str, default="high", choices=["low", "medium", "high", "xhigh"])
-    ap.add_argument("--variant", type=str, default="full", choices=["full", "rope_only", "key_only", "wiener2d_only"])
+    ap.add_argument("--variant", type=str, default="factory_qsa_2048", choices=["factory_qsa_2048", "factory_3arm_csa_2048", "factory_csa_only_2048", "full", "rope_only", "key_only", "key_only_2arm", "wiener2d_only"])
     ap.add_argument("--target-ids-file", type=str, default="", help="Optional JSON list of target item IDs to evaluate")
     ap.add_argument("--out-dir", type=str, default="./outputs")
     ap.add_argument("--quick", action="store_true")
@@ -1756,22 +1881,30 @@ def main() -> None:
         all_rows = [r for r in all_rows if r["id"] in t_ids]
     my_rows = all_rows[args.shard_id :: args.num_shards]
 
-    if args.variant == "wiener2d_only":
+    if args.variant == "factory_qsa_2048":
+        active_arms = KEY_ONLY_2ARM_ARMS
+        tag_pfx = "qwen4_35b_multibench_factory_qsa_2048_cap8000"
+    elif args.variant == "factory_3arm_csa_2048":
+        active_arms = FACTORY_3ARM_CSA_ARMS
+        tag_pfx = "qwen4_35b_multibench_factory_3arm_csa_2048_cap8000"
+    elif args.variant == "factory_csa_only_2048":
+        active_arms = FACTORY_CSA_ONLY_ARMS
+        tag_pfx = "qwen4_35b_multibench_factory_csa_only_2048_cap8000"
+    elif args.variant == "wiener2d_only":
         active_arms = WIENER2D_ONLY_ARMS
         tag_pfx = "qwen4_35b_multibench_wiener2d_cap8000"
-        f_close = max(128, args.cap - 96)
+    elif args.variant == "key_only_2arm":
+        active_arms = KEY_ONLY_2ARM_ARMS
+        tag_pfx = "qwen4_35b_multibench_fullstream_ko2_cap8000"
     elif args.variant == "key_only":
         active_arms = KEY_ONLY_ARMS
         tag_pfx = "qwen4_35b_multibench_keyonly_cap8000"
-        f_close = max(128, args.cap - 96)
     elif args.variant == "rope_only":
         active_arms = ROPE_ONLY_ARMS
         tag_pfx = "qwen4_35b_multibench_ropeonly_cap8000"
-        f_close = None
     else:
         active_arms = ALL_ARMS
         tag_pfx = "qwen4_35b_multibench_cap8000"
-        f_close = None
     shard_jsonl = out_dir / f"{tag_pfx}_shard{args.shard_id}of{args.num_shards}.jsonl"
     capped_jsonl = out_dir / f"capped_gen_ids_{tag_pfx}_shard{args.shard_id}of{args.num_shards}.jsonl"
     summary_json = out_dir / f"{tag_pfx}_shard{args.shard_id}of{args.num_shards}_summary.json"
@@ -1804,9 +1937,6 @@ def main() -> None:
 
         t0 = time.time()
         prefix_ids, query_ids, ev_spans = render_qwen4_open_think_prompt(engine.tokenizer, row, effort=args.effort)
-        update_rtp_progress(len(records), len(my_rows), t_start, f"[{len(records)+1}/{len(my_rows)}] prefilling {row['id']} (P={len(prefix_ids)})")
-        base_caches = engine.prefill_shared_prefix(prefix_ids)
-        t_pref = time.time() - t0
 
         def _intra_prog(cur_step: int, tot_cap: int, n_act: int) -> None:
             update_rtp_progress(
@@ -1816,17 +1946,36 @@ def main() -> None:
                 f"[{len(records)+1}/{len(my_rows)}] {row['id']} step {cur_step}/{tot_cap} ({n_act} active arms)",
             )
 
-        raw_outs = engine.decode_arms_batched(
-            prefix_ids=prefix_ids,
-            base_caches=base_caches,
-            query_ids=query_ids,
-            arm_specs=active_arms,
-            cap=args.cap,
-            ev_token_spans=ev_spans,
-            progress_cb=_intra_prog,
-            force_close_at=f_close,
-        )
-        del base_caches
+        if args.variant in ("factory_qsa_2048", "factory_3arm_csa_2048", "factory_csa_only_2048"):
+            from factory_qsa_long_runner import run_factory_qsa_long_item
+
+            full_prompt_ids = prefix_ids + query_ids
+            update_rtp_progress(len(records), len(my_rows), t_start, f"[{len(records)+1}/{len(my_rows)}] factory-QSA prefilling {row['id']} (P={len(full_prompt_ids)})")
+            raw_outs = run_factory_qsa_long_item(
+                eng=engine,
+                gdn_chunk_fn=gdn_chunk_prefill,
+                l2norm_fn=l2norm,
+                prompt_ids=full_prompt_ids,
+                arm_specs=[(a[0], a[1], a[2]) for a in active_arms],
+                cap=args.cap,
+                ev_token_spans=ev_spans,
+                progress_cb=_intra_prog,
+            )
+            t_pref = 0.0
+        else:
+            update_rtp_progress(len(records), len(my_rows), t_start, f"[{len(records)+1}/{len(my_rows)}] prefilling {row['id']} (P={len(prefix_ids)})")
+            base_caches = engine.prefill_shared_prefix(prefix_ids)
+            t_pref = time.time() - t0
+            raw_outs = engine.decode_arms_batched(
+                prefix_ids=prefix_ids,
+                base_caches=base_caches,
+                query_ids=query_ids,
+                arm_specs=active_arms,
+                cap=args.cap,
+                ev_token_spans=ev_spans,
+                progress_cb=_intra_prog,
+            )
+            del base_caches
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
@@ -1878,26 +2027,26 @@ def main() -> None:
         update_rtp_progress(len(records), len(my_rows), t_start, f"{row['id']} ({row['suite']}) done")
 
         a = rec["arms"]
-        if "bf16_raw_2048" not in a and "bf16_wiener2d_2048" in a:
-            w = a["bf16_wiener2d_2048"]
-            ev_w = f" | Ev2048:{w['evidence_recall_pct']:.0f}%" if w.get("evidence_recall_pct") is not None else ""
+        if "bf16_raw_2048" not in a:
+            arm_msg = " | ".join(f"{k}={v['score']:.0f}({v['tokens']}t)" for k, v in a.items())
             print(
-                f"[Qwen4(wiener2d) s{args.shard_id}/{args.num_shards} | {len(records)}/{len(my_rows)} | {row['suite']}::{row['id']} | P={len(prefix_ids)} | {time.time()-t0:.1f}s (pref={t_pref:.1f}s)] "
-                f"Wiener2D@2048: {w['score']:.0f}({w['tokens']}t){ev_w}",
+                f"[Qwen4({args.variant}) s{args.shard_id}/{args.num_shards} | {len(records)}/{len(my_rows)} | {row['suite']}::{row['id']} | P={len(prefix_ids)} | {time.time()-t0:.1f}s] {arm_msg}",
                 flush=True,
             )
             continue
         ev_str = ""
         if a["bf16_raw_2048"].get("evidence_recall_pct") is not None:
+            csa_ev = f"/CSA:{a['bf16_csa4to1_zt_2048']['evidence_recall_pct']:.0f}%" if "bf16_csa4to1_zt_2048" in a and a["bf16_csa4to1_zt_2048"].get("evidence_recall_pct") is not None else ""
             ro_ev = f"/RO:{a['bf16_ropeonly_2048']['evidence_recall_pct']:.0f}%" if "bf16_ropeonly_2048" in a and a["bf16_ropeonly_2048"].get("evidence_recall_pct") is not None else ""
-            ev_str = f" | Ev2048:{a['bf16_raw_2048']['evidence_recall_pct']:.0f}%->{a['bf16_zerotrain_2048']['evidence_recall_pct']:.0f}%{ro_ev}"
+            ev_str = f" | Ev2048:{a['bf16_raw_2048']['evidence_recall_pct']:.0f}%->{a['bf16_zerotrain_2048']['evidence_recall_pct']:.0f}%{csa_ev}{ro_ev}"
         d_str = f"D={a['dense']['score']:.0f}({a['dense']['tokens']}t) | " if "dense" in a else ""
+        csa_str = f" -> CSA2048:{a['bf16_csa4to1_zt_2048']['score']:.0f}({a['bf16_csa4to1_zt_2048']['tokens']}t)" if "bf16_csa4to1_zt_2048" in a else ""
         ro_str = f" | RO2048: {a['bf16_ropeonly_2048']['score']:.0f}({a['bf16_ropeonly_2048']['tokens']}t)" if "bf16_ropeonly_2048" in a else ""
         s512_str = f" | 512: {a['bf16_raw_512']['score']:.0f}({a['bf16_raw_512']['tokens']}t)->{a['bf16_zerotrain_512']['score']:.0f}({a['bf16_zerotrain_512']['tokens']}t)" if "bf16_raw_512" in a else ""
         i2_str = f" | INT2: {a['int2_raw_2048']['score']:.0f}({a['int2_raw_2048']['tokens']}t)->{a['int2_zerotrain_2048']['score']:.0f}({a['int2_zerotrain_2048']['tokens']}t)" if "int2_raw_2048" in a else ""
         print(
             f"[Qwen4({args.variant}) s{args.shard_id}/{args.num_shards} | {len(records)}/{len(my_rows)} | {row['suite']}::{row['id']} | P={len(prefix_ids)} | {time.time()-t0:.1f}s (pref={t_pref:.1f}s)] "
-            f"{d_str}2048: {a['bf16_raw_2048']['score']:.0f}({a['bf16_raw_2048']['tokens']}t)->{a['bf16_zerotrain_2048']['score']:.0f}({a['bf16_zerotrain_2048']['tokens']}t){ro_str}{s512_str}{i2_str}{ev_str}",
+            f"{d_str}2048: {a['bf16_raw_2048']['score']:.0f}({a['bf16_raw_2048']['tokens']}t)->{a['bf16_zerotrain_2048']['score']:.0f}({a['bf16_zerotrain_2048']['tokens']}t){csa_str}{ro_str}{s512_str}{i2_str}{ev_str}",
             flush=True,
         )
 
