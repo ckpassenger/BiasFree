@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHARD_ID="${1:-0}"
 NUM_SHARDS="${2:-4}"
 CAP_TOKENS="${3:-8000}"
 EFFORT="${4:-high}"
-VARIANT="${5:-full}"
+VARIANT="${5:-${ZT_VARIANT:-factory_qsa_2048}}"
 TARGET_IDS_FILE="${6:-}"
 
 export PYTHONUNBUFFERED=1
@@ -55,7 +56,8 @@ if [[ -n "$TARGET_IDS_FILE" ]]; then
   EXTRA_ARGS+=(--target-ids-file "$TARGET_IDS_FILE")
 fi
 
-python3 -u "run_qwen4_stock2048_worker.py" \
+python3 -u "${SCRIPT_DIR}/run_qwen4_stock2048_worker.py" \
+  --model-dir "${QWEN4_MODEL_DIR:-/apdcephfs_qy3/share_305164797/passencheng/hf_models/Qwen4-35B-A3B}" \
   --shard-id "$SHARD_ID" \
   --num-shards "$NUM_SHARDS" \
   --cap "$CAP_TOKENS" \
