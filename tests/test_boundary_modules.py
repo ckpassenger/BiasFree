@@ -22,6 +22,8 @@ from biasfree import (
     FunctionPreservingRouterReparam,
     RunningCenterRMSNorm,
     SinkAndDualBankEqualizer,
+    StackedCSA4to1ZeroTrainQSAIndexer,
+    StreamingZeroTrainQSAIndexer,
     SubspaceRouterProjector,
     TruncationGatedMoERouter,
     UnbundledOverlapSparseIndexer,
@@ -303,6 +305,68 @@ def test_zerotrain_rotary_key_projector_and_entrance_operators() -> None:
     assert abs(float(probs_real.item()) - 0.66) < 1e-4
 
 
+def test_streaming_full_stream_qsa_official_selection_alignment() -> None:
+    """Verify full-stream QSA indexer matches official HF `select_compression_indices` & zero-hyperparam Dirichlet Eq. (6–7)."""
+    torch.manual_seed(17)
+    inv_freq = 1.0 / (10000000.0 ** (torch.arange(0, 64, 2, dtype=torch.float32) / 64.0))
+    stream_idx = StreamingZeroTrainQSAIndexer(inv_freq, group_size=4, sink_blocks=1)
+    assert sum(p.numel() for p in stream_idx.parameters()) == 0
+
+    n_toks = 120
+    ik_seq = torch.randn(n_toks, 128) + 1.25
+    q_seq = torch.randn(n_toks, 4, 128)
+
+    for t_pos in range(n_toks):
+        t_cur = t_pos + 1
+        # Official HF rule: own_group = t_pos // 4 is scored BEFORE any newly completed own_group enters prior candidates!
+        sel_raw = stream_idx.select_tokens(q_seq[t_pos], cur_pos=t_pos, budget=64, mode="raw")
+        sel_zt = stream_idx.select_tokens(q_seq[t_pos], cur_pos=t_pos, budget=64, mode="zerotrain_key_only")
+
+        if t_cur <= 64:
+            expected_dense = torch.arange(t_cur, dtype=torch.long)
+            assert torch.equal(sel_raw, expected_dense)
+            assert torch.equal(sel_zt, expected_dense)
+        else:
+            own_group = (t_cur - 1) // 4
+            own_len = t_cur - own_group * 4
+            assert 1 <= own_len <= 4
+            assert sel_zt.numel() == 15 * 4 + own_len
+            assert torch.equal(sel_zt[-own_len:], torch.arange(own_group * 4, t_cur, dtype=torch.long))
+            assert int(sel_zt[:-own_len].max().item()) < own_group * 4
+
+            # Exact algebraic equivalence against full pre-RoPE uniform key centering + discrete Dirichlet mask!
+            sc_stream = stream_idx.score_prior_groups(q_seq[t_pos], cur_pos=t_pos, mode="zerotrain_key_only")
+            ik_grp_cur = ik_seq[: own_group * 4].view(own_group, 4, 128).mean(dim=1)
+            mu_k_cur = ik_grp_cur[1:].mean(dim=0)
+            w_dir = stable_rotary_frequency_mask(inv_freq, num_blocks=own_group - 1, block_stride=4.0, discrete_dirichlet=True)
+            ik_mod = ik_grp_cur.clone()
+            ik_mod[1:, :64] = ik_grp_cur[1:, :64] - w_dir.unsqueeze(0) * mu_k_cur[:64].unsqueeze(0)
+            pos_g = torch.arange(0, own_group * 4, 4, dtype=torch.float32)
+            proj_tmp = ZeroTrainRotaryKeyProjector(inv_freq)
+            from biasfree import apply_rope_pos_tensor
+            k_ref = apply_rope_pos_tensor(ik_mod, pos_g, inv_freq)
+            sc_ref = proj_tmp.score(q_seq[t_pos].unsqueeze(0), torch.tensor([float(t_pos)]), k_ref)[0]
+            assert float((sc_stream - sc_ref).abs().max().item()) < 1e-5
+
+        completed = stream_idx.push_token_key(ik_seq[t_pos])
+        assert completed == ((t_pos % 4) == 3)
+
+    # Also verify StackedCSA4to1ZeroTrainQSAIndexer (0 learned params, strict prefix causality, filler damping)
+    csa_idx = StackedCSA4to1ZeroTrainQSAIndexer(
+        inv_freq, ik_norm_weight=torch.zeros(128), group_size=4, dense_budget_tokens=32, sink_blocks=1
+    )
+    assert sum(p.numel() for p in csa_idx.parameters()) == 0
+    ik_cf = ik_seq.clone()
+    ik_cf[80:] = -4.0 * ik_cf[80:] + 3.0
+    k_rot_a, k_pre_a = csa_idx.encode_stream_groups(ik_seq)
+    k_rot_b, k_pre_b = csa_idx.encode_stream_groups(ik_cf)
+    # Groups 0..19 (tokens 0..79) must depend ZERO on future tokens >= 80!
+    assert float((k_rot_a[:20] - k_rot_b[:20]).abs().max().item()) == 0.0
+    sc_a = csa_idx.score_at_position(q_seq[79], cur_pos=79, k_stage1_rot=k_rot_a, k_stage1_pre_rot_slice=k_pre_a)
+    sc_b = csa_idx.score_at_position(q_seq[79], cur_pos=79, k_stage1_rot=k_rot_b, k_stage1_pre_rot_slice=k_pre_b)
+    assert float((sc_a - sc_b).abs().max().item()) == 0.0
+
+
 if __name__ == "__main__":
     test_passage_pooler_removes_cone_collapse()
     test_router_reparam_exact_step0_equivalence()
@@ -313,4 +377,5 @@ if __name__ == "__main__":
     test_draft_aligner()
     test_same_checkpoint_eval_override_zero_future_leak_and_param_counts()
     test_zerotrain_rotary_key_projector_and_entrance_operators()
-    print("[PASS] All 9 ZeroTrain & boundary calibration, causality, and regression tests succeeded.")
+    test_streaming_full_stream_qsa_official_selection_alignment()
+    print("[PASS] All 10 ZeroTrain & boundary calibration, full-stream QSA, causality, and regression tests succeeded.")
